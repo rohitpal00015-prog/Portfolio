@@ -3518,8 +3518,316 @@ em {
 }
 
 .cred__head {
-  max-width: 700px;
-  margin-bottom: clamp(40px, 5vw, 64px);
+  max-width: 100%;
+  margin-bottom: clamp(32px, 4vw, 54px);
+}
+
+.cred__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cred__view-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.cred__view-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cred__view-btn:hover:not(.is-active) {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cred__view-btn.is-active {
+  background: rgba(255, 196, 0, 0.16);
+  color: var(--yellow);
+  border-color: rgba(255, 196, 0, 0.35);
+  box-shadow: 0 0 14px rgba(255, 196, 0, 0.15);
+}
+
+/* ============================================================
+   3D FANNED STACK CAROUSEL (DevFest Cover Flow Style)
+   ============================================================ */
+
+.fanned-deck {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  user-select: none;
+  padding-block: 16px 20px;
+}
+
+.fanned-deck__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(450px, 52vh, 520px);
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fanned-deck__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(270px, 28vw, 340px);
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  background: #0d0f14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.fanned-deck__card:hover:not(.is-active) {
+  border-color: rgba(255, 255, 255, 0.3);
+  filter: brightness(1.15);
+}
+
+.fanned-deck__card.is-active {
+  border-color: rgba(255, 196, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7),
+              0 0 30px rgba(255, 196, 0, 0.18);
+  cursor: zoom-in;
+}
+
+.fanned-deck__media {
+  position: relative;
+  width: 100%;
+  height: 64%;
+  background: #08090b;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fanned-deck__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.fanned-deck__card:hover .fanned-deck__media img {
+  transform: scale(1.04);
+}
+
+.fanned-deck__card-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 9, 11, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fanned-deck__card.is-active .fanned-deck__card-badge {
+  opacity: 1;
+  transform: none;
+}
+
+.fanned-deck__meta {
+  flex: 1;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(16, 20, 27, 0.95), rgba(10, 12, 16, 0.98));
+}
+
+.fanned-deck__meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fanned-deck__cat {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.fanned-deck__num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.fanned-deck__title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--paper);
+  margin-block: 4px 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fanned-deck__issuer {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.fanned-deck__glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid rgba(255, 196, 0, 0.45);
+  box-shadow: inset 0 0 16px rgba(255, 196, 0, 0.12);
+}
+
+/* Controls */
+.fanned-deck__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.fanned-deck__btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+.fanned-deck__btn:hover {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+  transform: scale(1.08);
+}
+
+.fanned-deck__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+  max-width: min(85vw, 420px);
+}
+
+.fanned-deck__pill:hover {
+  border-color: var(--yellow);
+  background: rgba(255, 196, 0, 0.08);
+}
+
+.fanned-deck__pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 8px var(--yellow);
+  flex-shrink: 0;
+}
+
+.fanned-deck__pill-count {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.fanned-deck__pill-title {
+  color: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.fanned-deck__pill-arrow {
+  color: var(--yellow);
+  font-size: 12px;
+  margin-left: auto;
+  transition: transform 0.25s ease;
+}
+
+.fanned-deck__pill:hover .fanned-deck__pill-arrow {
+  transform: translate(2px, -2px);
+}
+
+.fanned-deck__hint {
+  text-align: center;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .cred__title {

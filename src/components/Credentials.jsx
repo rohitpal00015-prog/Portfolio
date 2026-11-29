@@ -5,10 +5,12 @@ import gsap from 'gsap';
 import { asset, certificates } from '../data';
 import { lockScroll, unlockScroll } from '../lib/scroll';
 import { useCardTilt } from '../lib/useCardTilt';
+import FannedDeck from './FannedDeck';
 
 export default function Credentials({ reduced }) {
   const rootRef = useRef(null);
   const [index, setIndex] = useState(null);
+  const [viewMode, setViewMode] = useState('deck');
   const overlayRef = useRef(null);
   const closeRef = useRef(null);
   const lastFocus = useRef(null);
@@ -132,7 +134,29 @@ export default function Credentials({ reduced }) {
     <section id="credentials" className="credentials" ref={rootRef}>
       <div className="container">
         <header className="cred__head">
-          <p className="section-label cred__eyebrow"><span>06</span> Proof</p>
+          <div className="cred__head-top">
+            <p className="section-label cred__eyebrow"><span>06</span> Proof</p>
+            <div className="cred__view-switch" role="tablist" aria-label="Certificate view mode">
+              <button
+                type="button"
+                className={`cred__view-btn ${viewMode === 'deck' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('deck')}
+                role="tab"
+                aria-selected={viewMode === 'deck'}
+              >
+                <span>✦ 3D Cover Flow</span>
+              </button>
+              <button
+                type="button"
+                className={`cred__view-btn ${viewMode === 'grid' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('grid')}
+                role="tab"
+                aria-selected={viewMode === 'grid'}
+              >
+                <span>☷ Grid View</span>
+              </button>
+            </div>
+          </div>
           <h2 className="cred__title">Certified.<br /><em>Verified.</em></h2>
           <p className="cred__intro">
             National finalist certificates, government fellowship proof and Google developer community
@@ -140,33 +164,37 @@ export default function Credentials({ reduced }) {
           </p>
         </header>
 
-        <div className="cert-grid">
-          {certificates.map((cert, certIndex) => (
-            <button
-              type="button"
-              className="cert-card"
-              key={cert.id}
-              onClick={() => setIndex(certIndex)}
-              aria-label={`Open ${cert.title} certificate`}
-              data-tilt
-            >
-              <span className="cert-card__media">
-                <img
-                  src={asset(cert.image)}
-                  alt={`${cert.title} certificate`}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="cert-card__view" aria-hidden="true">View <span>↗</span></span>
-              </span>
-              <span className="cert-card__meta">
-                <span className="cert-card__cat">{cert.category}</span>
-                <span className="cert-card__title">{cert.title}</span>
-                <span className="cert-card__issuer">{cert.issuer}</span>
-              </span>
-            </button>
-          ))}
-        </div>
+        {viewMode === 'deck' ? (
+          <FannedDeck items={certificates} onOpenItem={(idx) => setIndex(idx)} />
+        ) : (
+          <div className="cert-grid">
+            {certificates.map((cert, certIndex) => (
+              <button
+                type="button"
+                className="cert-card"
+                key={cert.id}
+                onClick={() => setIndex(certIndex)}
+                aria-label={`Open ${cert.title} certificate`}
+                data-tilt
+              >
+                <span className="cert-card__media">
+                  <img
+                    src={asset(cert.image)}
+                    alt={`${cert.title} certificate`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="cert-card__view" aria-hidden="true">View <span>↗</span></span>
+                </span>
+                <span className="cert-card__meta">
+                  <span className="cert-card__cat">{cert.category}</span>
+                  <span className="cert-card__title">{cert.title}</span>
+                  <span className="cert-card__issuer">{cert.issuer}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="cred__actions">
           <Link className="btn btn--primary" to="/certificates" data-magnetic>
