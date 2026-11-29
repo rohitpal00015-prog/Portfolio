@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { profile, metrics, asset } from '../data';
 import { scrollToTarget } from '../lib/scroll';
+import HeroCanvas from './HeroCanvas';
 
 const devRoles = profile.typewriterRoles || [
   'Full-Stack Developer',
@@ -178,6 +179,7 @@ export default function Hero({ started, reduced }) {
     <section id="home" className={`hero ${activePage === 1 ? 'is-oss-mode' : ''}`} ref={rootRef}>
       {/* Dynamic Background Atmosphere */}
       <div className="hero__bg" aria-hidden="true">
+        <HeroCanvas activePage={activePage} reduced={reduced} />
         <span className="hero__orb hero__orb--blue" />
         <span className="hero__orb hero__orb--yellow" />
         <span className="hero__orb hero__orb--green" />
