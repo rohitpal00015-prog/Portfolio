@@ -120,10 +120,10 @@ export default function About({ reduced }) {
       meaning: 'Scale & Community'
     },
     {
-      value: metrics.openSourceMarathonRank,
-      label: 'Open-source sprint rank',
+      value: metrics.gerritMerges,
+      label: 'Merged Gerrit patches',
       theme: 'rose',
-      meaning: 'Sprint Distinction'
+      meaning: '41 Repos Impacted'
     }
   ];
 
@@ -156,9 +156,9 @@ export default function About({ reduced }) {
             <div className="about__now">
               <span className="about__now-dot" />
               <p>
-                <strong>Currently —</strong> building ShilpSetu for Smart India Hackathon 2026 and shipping
-                production interfaces at Heisyn. In parallel, contributing accessible Codex patches and
-                documenting Prayagraj's living heritage on Wikimedia Commons.
+                <strong>Currently —</strong> building ShilpSetu and full-stack AI systems while shipping
+                production interfaces at Heisyn. In parallel, authoring MediaWiki, Pywikibot &amp; Codex patches (47+ merged),
+                expanding Hindi Wikipedia (53+ edits), and documenting Prayagraj's heritage on Wikimedia Commons.
               </p>
             </div>
 

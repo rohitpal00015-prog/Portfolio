@@ -1,17 +1,17 @@
 {
   "profile": {
     "name": "Rohit Pal",
-    "title": "Full-Stack Developer, AI Builder & Open Source Contributor",
-    "subtitle": "Pre-final year B.Tech CSE Student @ United Institute of Technology, Prayagraj",
+    "title": "Full-Stack Developer, AI Builder & Wikimedia Open Source Contributor",
+    "subtitle": "Full-Stack Developer & Wikimedia Open Source Contributor • Prayagraj, India",
     "typewriterRoles": [
       "Full-Stack Developer",
       "AI Solutions Builder",
-      "Wikimedia Contributor",
+      "MediaWiki & Pywikibot Contributor",
       "Open Source Contributor",
-      "B.Tech CSE Student @ UIT"
+      "Hacktoberfest Co-Organizer"
     ],
-    "aboutShort": "Pre-final year Computer Science student at United Institute of Technology building production web and AI products — and contributing to Wikimedia's open-source ecosystem. I care about accessible interfaces, free knowledge, and tools that reach real people.",
-    "aboutLong": "I'm a Computer Science student at United Institute of Technology, Prayagraj, working across full-stack engineering, AI products, and open source. My volunteer time goes to the Wikimedia Movement: writing and reviewing code across MediaWiki, the Codex design system and community skins, documenting India's cultural heritage on Wikimedia Commons, supporting Hindi Wikipedia campaigns, and maintaining community documentation on Meta-Wiki. I believe open platforms can bridge educational gaps and empower local communities — and that every patch, photograph, and edit helps build a freer, more open world.",
+    "aboutShort": "Full-Stack Developer and AI Builder based in Prayagraj, India, shipping production web applications and contributing to Wikimedia's open-source ecosystem (47+ merged patches across 41 repositories). I care about accessible interfaces, free knowledge, and tools that reach real people.",
+    "aboutLong": "I'm a Full-Stack Developer based in Prayagraj, Uttar Pradesh, India, building across end-to-end web engineering, AI products, and open source. My volunteer time goes to the Wikimedia Movement: authoring 47+ merged upstream patches across 41 repositories (MediaWiki Core, Parsoid, the Codex design system, Pywikibot, extensions, and community skins), documenting India's cultural heritage on Wikimedia Commons, contributing 53+ edits and 22 new articles on Hindi Wikipedia, creating Wikidata items, and maintaining community documentation on Meta-Wiki. I believe open platforms can bridge educational gaps and empower local communities — and that every patch, photograph, and edit helps build a freer, more open world.",
     "location": "Prayagraj, Uttar Pradesh, India",
     "email": "rohitpal00015@gmail.com",
     "status": "Open to Full-Stack / AI Roles",
@@ -21,8 +21,11 @@
       "instagram": "https://www.instagram.com/rohitpal08_/",
       "twitter": "https://twitter.com/rohitpal00015",
       "meta": "https://meta.wikimedia.org/wiki/User:Rohitpal08",
-      "gerrit": "https://gerrit.wikimedia.org/r/q/owner:rohitpal08",
+      "gerritIt": "https://gerrit-it.toolforge.org/#/user/rohitpal08",
+      "gerrit": "https://gerrit.wikimedia.org/r/q/owner:13348",
       "phabricator": "https://phabricator.wikimedia.org/p/Rohitpal08/",
+      "hindiWiki": "https://hi.wikipedia.org/wiki/Special:Contributions/Rohitpal08",
+      "wikidata": "https://www.wikidata.org/wiki/Special:Contributions/Rohitpal08",
       "commons": "https://commons.wikimedia.org/wiki/Special:ListFiles/Rohitpal08"
     },
     "avatar": "assets/images/profile/rohit.webp",
@@ -46,9 +49,9 @@
     "projectsCount": "20+",
     "hackathonsFinalist": "3x",
     "verifiedCredentials": "8+",
-    "gerritMerges": "20+",
+    "gerritMerges": "47+",
     "ambassadorPool": "1,000+",
-    "openSourceMarathonRank": "Rank 6",
+    "openSourceMarathonRank": "Rank 5",
     "policeFellowshipDays": "15 Days",
     "officersAndExpertsMet": "15+"
   },
@@ -201,17 +204,17 @@
       "role": "Wikimedia Open Source Contributor & WikiClub Tech Team",
       "company": "Wikimedia Ecosystem · WikiClub Tech UIT",
       "location": "Global / Remote",
-      "period": "2024 — Present",
-      "status": "20+ Gerrit Merges",
+      "period": "2026 — Present",
+      "status": "47+ Gerrit Merges",
       "statusType": "opensource",
-      "description": "Active WikiClub Tech UIT team member and upstream contributor with 20+ merged production patches on Gerrit across MediaWiki core, ContentTranslation, Wikitermbase (PR #88), and Codex. Co-organizer of Hacktoberfest Hack Day 1.0, 2.0 & 3.0.",
+      "description": "Core team member at WikiClub Tech – UIT (UP Hub) and upstream contributor with 47+ merged patches across 41 repositories (MediaWiki Core, Parsoid, Pywikibot, Codex, 13 extensions, and 6 skins), plus 53+ Hindi Wikipedia edits (22 new articles) and Wikidata contributions. Co-organizer of Hacktoberfest Hack Day 1.0, 2.0 & 3.0.",
       "techChips": [
-        "20+ Merged Patches",
-        "Gerrit Code Review",
-        "WikiClub Tech UIT",
-        "Hacktoberfest Co-Organizer",
-        "Vue.js / Codex",
-        "Phabricator"
+        "47+ Merged Patches",
+        "41 Repositories",
+        "Pywikibot & MediaWiki",
+        "Codex UI",
+        "Hindi Wikipedia (53+)",
+        "Hacktoberfest Co-Organizer"
       ]
     },
     {
@@ -1608,79 +1611,81 @@
   "wikimediaOpenSource": {
     "role": "Wikimedia Open Source Contributor & WikiClub Tech Team",
     "organization": "Wikimedia Foundation & WikiClub Tech UIT",
-    "tagline": "WikiClub Tech UIT team member and upstream contributor with 20+ merged Gerrit patches.",
+    "tagline": "WikiClub Tech UIT core team member and upstream contributor with 47+ merged Gerrit patches across 41 repositories.",
     "coreAreas": [
       {
-        "area": "WikiClub Tech UIT & Hacktoberfest",
-        "tech": "Team Member & Co-Organizer (Meta-Wiki)",
-        "url": "https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Team",
-        "description": "Active team member of WikiClub Tech UIT and co-organizer of Hacktoberfest Hack Day 1.0, 2.0 & 3.0, driving campus open-source culture and documentation on Meta-Wiki and Commons."
+        "area": "Gerrit & Upstream Engineering",
+        "tech": "47+ Merged Patches · 41 Repos · +2,833/-447 Lines",
+        "url": "https://gerrit-it.toolforge.org/#/user/rohitpal08",
+        "description": "Authored 67 changes (47 merged, ~70% merge rate) across MediaWiki Core, Parsoid, Pywikibot (14 merged), 13 extensions (AbuseFilter, WikimediaAntiAbuse, CommunityConfiguration, ContentTranslation, LiquidThreads, Wikispeech, cldr), Codex, 6 skins, and wdaudiolex-fe."
       },
       {
-        "area": "Wikipedia Gadgets & Tools",
-        "tech": "Wikitermbase, Clipboard API, Phabricator T437964",
+        "area": "WikiClub Tech UIT & Hacktoberfest 3.0",
+        "tech": "Core Team & Co-Organizer (150+ Participants)",
+        "url": "https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_3.0",
+        "description": "Core team member of WikiClub Tech – UIT (UP Hub) and co-organizer of Hacktoberfest Hack Day 3.0 Inter-College Grand Finale (150+ participants across FOSS & Gemma AI tracks, 45 Commons photos documented)."
+      },
+      {
+        "area": "Hindi Wikipedia & Wikidata",
+        "tech": "53+ Hindi Edits · 22 New Articles · Wikidata Q142366253",
+        "url": "https://hi.wikipedia.org/wiki/Special:Contributions/Rohitpal08",
+        "description": "Created 22 new Hindi Wikipedia articles (Indian GI-tagged heritage for Wikipedia Asian House 2026 & global cuisines), rescued citations on 5 Mirzapur/UP heritage articles, and created Wikidata item Q142366253 with 9 multilingual sitelinks."
+      },
+      {
+        "area": "Wikipedia Gadgets & Community Tooling",
+        "tech": "Wikitermbase PR #88, SourceWiki PR #82, WikiSourceVerifier",
         "url": "https://github.com/forzagreen/wikitermbase/pull/88",
-        "description": "Authored merged PR #88 in Wikitermbase to modernize citation copying using the async Clipboard API with legacy fallback."
+        "description": "Authored merged PR #88 in Wikitermbase (async Clipboard API modernization), React/TypeScript UI fixes in SourceWiki (PR #82), and Meta-Wiki documentation for WikiSourceVerifier (T444914, T444917)."
       },
       {
-        "area": "Wikimedia Codex",
-        "tech": "Vue.js, CSS & Design Systems",
+        "area": "Wikimedia Codex & Skins",
+        "tech": "Vue 3, TypeScript, LESS & 6 Modernized Skins",
         "url": "https://doc.wikimedia.org/codex",
-        "description": "Worked on Vue.js, CSS & design-system components, investigating and resolving frontend issues across the official design system for Wikimedia interfaces."
+        "description": "Merged Codex Dialog body spacing (#1335024) and package build refactoring (#1353069), and migrated 6 legacy MediaWiki skins (Aether, Anisa, Dusk, SimpleText, WPtouch, DeskMessMirrored) to modern skin menus."
       },
       {
-        "area": "Gerrit & Git Pipelines",
-        "tech": "20+ Merged Patches, Code Review, Jenkins CI",
-        "url": "https://gerrit.wikimedia.org/r/q/owner:rohitpal08",
-        "description": "Authored 20+ merged production patches across MediaWiki core, ContentTranslation, Wikitermbase, and Wikimedia Codex design system components."
-      },
-      {
-        "area": "Phabricator Development Tasks",
-        "tech": "Bug Triage & Task Management",
+        "area": "Phabricator Production Fixes",
+        "tech": "25+ Resolved / Linked Tasks · PHP 8 Reliability",
         "tasks": [
-          "T437964",
-          "T434524",
-          "T434753"
+          "T448048",
+          "T446468",
+          "T445424",
+          "T446689",
+          "T437964"
         ],
-        "description": "Worked with Wikimedia development tasks (T437964, T434524, and T434753), participating in bug triage, reproduction, and developer discussions."
-      },
-      {
-        "area": "MediaWiki Ecosystem",
-        "tech": "Core & Extensions",
-        "url": "https://www.mediawiki.org",
-        "description": "Explored and contributed within the open-source infrastructure behind Wikipedia and Wikimedia projects, analyzing core logic and frontend integrations."
+        "description": "Resolved production notices, PHP 8 deprecations (spl_object_id, preg_match), Sanitizer hex entity overflow (T448048), AbuseLog revid visibility (T446468), and regex escaping bugs (T445424)."
       }
     ],
     "milestones": [
       {
-        "title": "20+ Merged Production Patches on Gerrit",
-        "event": "Wikimedia Code Review (Gerrit)",
-        "rank": "20+ Merged",
-        "summary": "Maintained high code quality and test coverage with over 20 upstream patches merged into MediaWiki core and extension repositories."
+        "title": "47+ Merged Upstream Patches Across 41 Repos",
+        "event": "Wikimedia Gerrit & Gerrit-It (#1 Chapter Contributor)",
+        "rank": "47+ Merged",
+        "summary": "Ranked #1 by merged upstream patches on the WikiClub Tech – UIT Achievements Ledger with 47 merged patches across 29 merged repos (41 impacted overall) and +2,833/-447 lines."
       },
       {
-        "title": "Co-Organizer — Hacktoberfest Hack Day (1.0, 2.0 & 3.0)",
+        "title": "Co-Organizer — Hacktoberfest Hack Day 3.0 Finale",
         "event": "WikiClub Tech UIT & Meta-Wiki",
-        "rank": "Co-Organizer",
-        "summary": "Co-organized the multi-day open-source hackathon series for 120+ developers, featured on Meta-Wiki and preserved on Wikimedia Commons."
+        "rank": "Co-Organizer · 150+",
+        "summary": "Co-organized the Hacktoberfest Hack Day trilogy culminating in the Edition 3.0 Inter-College Grand Finale for 150+ participants, documented across 45 Wikimedia Commons photos."
       },
       {
-        "title": "Merged PR #88 — Wikitermbase Citation Gadget",
-        "event": "Wikimedia Gadgets Ecosystem (T437964)",
-        "rank": "Merged into main",
-        "summary": "Modernized citation popup clipboard mechanism to async Clipboard API with legacy fallback on GitHub."
+        "title": "53+ Hindi Wikipedia Edits & 22 New Articles",
+        "event": "Wikipedia Asian House 2026 & Heritage Rescue",
+        "rank": "22 New Articles",
+        "summary": "Created 22 Hindi Wikipedia articles including GI-tagged Indian heritage items and global cuisine articles, improved Mirzapur heritage citations, and created Wikidata Q142366253."
       },
       {
-        "title": "Merged Patch #1347603 — ContentTranslation",
-        "event": "MediaWiki Extensions (Gerrit)",
-        "rank": "Merged into master",
-        "summary": "Added ext.uls.common dependency and language preference guard in ContentTranslation onboarding."
+        "title": "14 Merged Patches in Pywikibot Core",
+        "event": "Wikimedia Bot Ecosystem (Gerrit)",
+        "rank": "14 Merged",
+        "summary": "Implemented APISite.autoconfirmed_timestamp() and Category.newly_categorized(), plus modernized 12 unit test suites to Python 3 assertRaisesRegex standards."
       },
       {
-        "title": "Road to Wiki Marathon — Rank 6",
-        "event": "Open Source Day — WikiClubTech UIT",
-        "rank": "Rank 6",
-        "summary": "Competed in the Road to Wiki Marathon, securing an impressive Rank 6 finish and winning official Wikimedia swag."
+        "title": "Open Source Marathon — Top 5 Recognition",
+        "event": "Open Source Day — WikiClub Tech UIT",
+        "rank": "#5 Recognition",
+        "summary": "Recognized among top contributors (#5) at Open Source Contribution Marathon 2026 (T423637) following earlier Rank 6 & Quiz 2nd honors at WikiClubTech UIT."
       }
     ],
     "hacktoberfestPhotos": [

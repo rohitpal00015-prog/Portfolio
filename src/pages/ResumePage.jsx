@@ -21,9 +21,8 @@ export default function ResumePage({ reduced }) {
       title={<>The full<br /><em>record.</em></>}
       lede={
         <>
-          Full-stack developer and AI builder, pre-final year B.Tech CSE at UIT Prayagraj — currently
-          shipping production interfaces at <strong>Heisyn</strong>, contributing to <strong>Wikimedia</strong>,
-          and holding a <strong>government cyber-security fellowship</strong>.
+          Full-Stack Developer and AI builder based in Prayagraj, India — shipping production interfaces at <strong>Heisyn</strong>,
+          authoring <strong>47+ merged upstream patches in Wikimedia</strong>, and holding a <strong>government cyber-security fellowship</strong>.
         </>
       }
       tags={['Full-stack', 'AI products', 'Open source', 'Security']}
@@ -31,7 +30,7 @@ export default function ResumePage({ reduced }) {
         { label: 'Location', value: profile.location },
         { label: 'Status', value: profile.status },
         { label: 'Email', value: profile.email },
-        { label: 'Education', value: 'B.Tech CSE, 2024 — 2028' }
+        { label: 'Stack', value: 'React · Python · PHP · AI' }
       ]}
       sections={[
         { id: 'experience', label: 'Experience' },
@@ -158,8 +157,8 @@ export default function ResumePage({ reduced }) {
           </div>
           <div className="honor">
             <span>Wikimedia</span>
-            <h3>20+ Merged Patches &amp; WikiClub Tech</h3>
-            <p>20+ merged upstream Gerrit patches in MediaWiki/Codex, and Co-Organizer of Hacktoberfest Hack Day series.</p>
+            <h3>47+ Merged Patches &amp; WikiClub Tech</h3>
+            <p>47+ merged upstream Gerrit patches across 41 repos, 53+ Hindi Wikipedia edits, and Co-Organizer of Hacktoberfest Hack Day 3.0.</p>
           </div>
         </div>
         <ul className="focus-tags" data-reveal-group>

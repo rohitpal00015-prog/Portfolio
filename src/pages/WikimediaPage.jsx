@@ -33,17 +33,17 @@ export default function WikimediaPage({ reduced }) {
       title={<>Wikimedia &amp; WikiClub Tech —<br /><em>code &amp; community in the open.</em></>}
       lede={
         <>
-          Core team member of <strong>WikiClub Tech UIT</strong> with <strong>20+ merged production patches on Gerrit</strong> across
-          MediaWiki, ContentTranslation, and Codex — plus co-organizing the <strong>Hacktoberfest Hack Day trilogy</strong> and
-          documenting heritage on Wikimedia Commons.
+          Core team member of <strong>WikiClub Tech – UIT</strong> with <strong>47+ merged upstream patches across 41 Wikimedia repositories</strong>
+          (MediaWiki Core, Parsoid, Pywikibot, Codex, 13 extensions &amp; 6 skins), <strong>53+ Hindi Wikipedia edits (22 new articles)</strong>,
+          and co-organizer of <strong>Hacktoberfest Hack Day 3.0</strong> (150+ participants).
         </>
       }
-      tags={['MediaWiki', '20+ Gerrit Merges', 'WikiClub Tech UIT', 'Hacktoberfest Co-Organizer', 'Codex', 'Commons']}
+      tags={['47+ Gerrit Merges', '41 Repos', 'MediaWiki & Pywikibot', '53+ Hindi Wiki Edits', 'Hacktoberfest 3.0', 'Codex']}
       meta={[
         { label: 'Role', value: 'WikiClub Tech Team & Contributor' },
-        { label: 'Ecosystem', value: 'Wikimedia Foundation' },
-        { label: 'Gerrit Status', value: '20+ Merged Patches' },
-        { label: 'Events', value: 'Hacktoberfest 1.0, 2.0 & 3.0' }
+        { label: 'Upstream Code', value: '47+ Merged (41 Repos)' },
+        { label: 'Knowledge Equity', value: '53+ Hindi Edits · Wikidata' },
+        { label: 'Event Lead', value: 'Hacktoberfest 3.0 (150+)' }
       ]}
       sections={sections}
       next={{ index: '02', title: 'UP Police Fellowship', href: '/fellowship', tone: 'amber' }}
@@ -52,10 +52,10 @@ export default function WikimediaPage({ reduced }) {
       <div className="container dossier-overview">
         <StatStrip
           items={[
-            { value: '20+', label: 'merged patches on Gerrit' },
-            { value: 'Co-Organizer', label: 'Hacktoberfest 1.0, 2.0 & 3.0' },
-            { value: 'Team Member', label: 'WikiClub Tech UIT' },
-            { value: 'PR #88', label: 'merged into Wikitermbase' }
+            { value: '47+', label: 'merged patches (41 repos)' },
+            { value: '53+', label: 'Hindi Wiki edits (22 articles)' },
+            { value: '#1', label: 'WikiClub Tech UIT ledger' },
+            { value: '150+', label: 'Hack Day 3.0 participants' }
           ]}
         />
       </div>
@@ -92,7 +92,7 @@ export default function WikimediaPage({ reduced }) {
         index="02"
         kicker="Campus Leadership &amp; Hackathons"
         title={<>Hacktoberfest Hack Day<br /><em>Trilogy (1.0, 2.0 &amp; 3.0).</em></>}
-        intro="Co-organized the multi-day open source festival with WikiClub Tech UIT, mobilizing 120+ student developers across upstream MediaWiki workflows, architecture labs, and an inter-college Grand Finale."
+        intro="Co-organized the multi-day open source series with WikiClub Tech – UIT, culminating in the Edition 3.0 Inter-College Grand Finale with 150+ participants across FOSS and Gemma AI tracks."
       >
         <div className="moments-grid" data-reveal-group>
           {hacktoberfestMoments.map((item, index) => (
@@ -114,17 +114,20 @@ export default function WikimediaPage({ reduced }) {
           ))}
         </div>
         <div className="dossier-links-bar" style={{ marginTop: '24px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <DossierLink href="https://gerrit-it.toolforge.org/#/user/rohitpal08">
+            Gerrit-It Analytics (47+ Merged) ↗
+          </DossierLink>
+          <DossierLink href="https://gerrit-it.toolforge.org/#/user/rohitpal08/report">
+            Gerrit-It Verified Report ↗
+          </DossierLink>
           <DossierLink href="https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_3.0">
             Grand Finale 3.0 on Meta-Wiki ↗
           </DossierLink>
-          <DossierLink href="https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_2.0">
-            Sprint 2.0 on Meta-Wiki ↗
-          </DossierLink>
-          <DossierLink href="https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_1.0">
-            Kickoff 1.0 on Meta-Wiki ↗
-          </DossierLink>
           <DossierLink href="https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Team">
             WikiClub Tech Team Page ↗
+          </DossierLink>
+          <DossierLink href="https://meta.wikimedia.org/wiki/User:Rohitpal08">
+            Meta-Wiki User Profile ↗
           </DossierLink>
         </div>
       </DossierSection>

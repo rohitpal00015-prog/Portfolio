@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rohitpal.vercel.app/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rohitpal.vercel.app/resume</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://rohitpal.vercel.app/wikimedia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rohitpal.vercel.app/wikimedia</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://rohitpal.vercel.app/resume</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rohitpal.vercel.app/fellowship</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rohitpal.vercel.app/hackathons</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rohitpal.vercel.app/certificates</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

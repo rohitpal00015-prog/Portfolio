@@ -20,14 +20,51 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const titles = {
-  '/': 'Rohit Pal | Full-Stack Developer, AI & Open Source Contributor',
-  '/wikimedia': 'Wikimedia & Open Source — Rohit Pal',
-  '/fellowship': 'UP Police Cyber Fellowship — Rohit Pal',
-  '/hackathons': 'Hackathons & Leadership — Rohit Pal',
-  '/certificates': 'Certificates & Verified Proof — Rohit Pal',
-  '/resume': 'Résumé & Full Record — Rohit Pal'
+const SITE_URL = 'https://rohitpal.vercel.app';
+
+const routeMeta = {
+  '/': {
+    title: 'Rohit Pal | Full-Stack Developer, AI Builder & Wikimedia Contributor',
+    description:
+      'Rohit Pal (Rohitpal08) — Full-Stack Developer, AI Builder, and Wikimedia Open Source Contributor from Prayagraj, India with 47+ merged patches across 41 repositories, 53+ Hindi Wikipedia edits, and ShilpSetu.'
+  },
+  '/wikimedia': {
+    title: 'Wikimedia & Open Source (47+ Merged Patches) — Rohit Pal',
+    description:
+      'Verified Wikimedia open-source dossier of Rohit Pal (Rohitpal08): 47+ merged Gerrit patches across 41 repositories (MediaWiki Core, Parsoid, Pywikibot, Codex, skins), 53+ Hindi Wikipedia edits, Wikidata, and Hacktoberfest Hack Day 3.0.'
+  },
+  '/fellowship': {
+    title: 'UP Police Cyber Security Fellowship — Rohit Pal',
+    description:
+      'Official 15-day Cyber Security Fellowship with Uttar Pradesh Police (APCSIP-2026) completed by Rohit Pal — OSINT, digital forensics, and CDR/IPDR investigations.'
+  },
+  '/hackathons': {
+    title: 'Hackathons & Community Leadership — Rohit Pal',
+    description:
+      'Hackathon podiums, SIH 2026, SRM BUILDS 7.0 finalist, Hacktoberfest Hack Day 3.0 co-organizer, and UIT Coding Club leadership by Rohit Pal.'
+  },
+  '/certificates': {
+    title: 'Certificates & Verified Credentials — Rohit Pal',
+    description:
+      'Verified certificates and awards earned by Rohit Pal across national hackathons, UP Police fellowship, Google developer programs, and Wikimedia.'
+  },
+  '/resume': {
+    title: 'Résumé & Full Record — Rohit Pal (Full-Stack Developer)',
+    description:
+      'Complete engineering résumé of Rohit Pal — Full-Stack Developer, AI Builder, and Wikimedia Open Source Contributor.'
+  }
 };
+
+function upsertMeta(selector, createAttr, content) {
+  let tag = document.querySelector(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    const [attrName, attrVal] = createAttr;
+    tag.setAttribute(attrName, attrVal);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
 
 export default function App() {
   const reduced = prefersReducedMotion();
@@ -48,7 +85,29 @@ export default function App() {
   }, [reduced]);
 
   useEffect(() => {
-    document.title = titles[location.pathname] || 'Page not found — Rohit Pal';
+    const meta = routeMeta[location.pathname];
+    const pageTitle = meta?.title || 'Page not found — Rohit Pal';
+    const pageDesc =
+      meta?.description ||
+      'Requested page could not be found on Rohit Pal’s Full-Stack Developer portfolio.';
+    const canonicalUrl = meta ? `${SITE_URL}${location.pathname === '/' ? '/' : location.pathname}` : `${SITE_URL}/`;
+
+    document.title = pageTitle;
+    upsertMeta('meta[name="description"]', ['name', 'description'], pageDesc);
+    upsertMeta('meta[name="robots"]', ['name', 'robots'], meta ? 'index, follow' : 'noindex, follow');
+    upsertMeta('meta[property="og:title"]', ['property', 'og:title'], pageTitle);
+    upsertMeta('meta[property="og:description"]', ['property', 'og:description'], pageDesc);
+    upsertMeta('meta[property="og:url"]', ['property', 'og:url'], canonicalUrl);
+    upsertMeta('meta[name="twitter:title"]', ['name', 'twitter:title'], pageTitle);
+    upsertMeta('meta[name="twitter:description"]', ['name', 'twitter:description'], pageDesc);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
   }, [location.pathname]);
 
   useLayoutEffect(() => {

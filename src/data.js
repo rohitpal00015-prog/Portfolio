@@ -123,7 +123,7 @@ export const aboutHighlights = [
     stat: 'Live Startup',
     title: 'Prayagraj Rooms',
     kicker: 'Founder & Web Architect',
-    description: 'Production student accommodation discovery engine with verified local property listings.',
+    description: 'Production accommodation discovery engine with verified local property listings across Prayagraj.',
     action: 'Launch prayagrajrooms.in',
     href: 'https://prayagrajrooms.in',
     external: true
@@ -139,10 +139,10 @@ export const aboutHighlights = [
   },
   {
     tone: 'green',
-    stat: '20+ Merges',
+    stat: '47+ Merges',
     title: 'Wikimedia & WikiClub Tech',
-    kicker: 'Gerrit & Hacktoberfest',
-    description: '20+ merged upstream Gerrit patches in MediaWiki/Codex, WikiClub Tech team member & Hack Day Co-Organizer.',
+    kicker: 'Gerrit · Hindi Wiki · Hacktoberfest',
+    description: '47+ merged upstream patches across 41 Wikimedia repos, 53+ Hindi Wikipedia edits, WikiClub Tech team & Hack Day 3.0 Co-Organizer.',
     action: 'Explore Open Source Dossier',
     href: '/wikimedia'
   }
@@ -160,34 +160,37 @@ export const wikimediaPillars = [
     kicker: 'Code',
     title: 'Accessible by default',
     description:
-      'I write and review patches across MediaWiki, Codex and community skins with one question in mind: does this make the interface clearer for everyone, including editors and readers who rely on assistive technology?',
-    tags: ['Codex', 'MediaWiki', 'a11y']
+      'I write and review patches across MediaWiki, Parsoid, Pywikibot, Codex and 6 community skins with one goal: making Wikimedia infrastructure faster, PHP-8 reliable, and accessible for editors and readers worldwide.',
+    tags: ['MediaWiki', 'Pywikibot', 'Codex']
   },
   {
     id: 'commons',
     kicker: 'Culture',
     title: 'Keeping memory public',
     description:
-      "On Wikimedia Commons I share original photography from India's festivals and heritage — including the Magh Mela series from Prayagraj — under free licenses, with multilingual descriptions so the images can travel across wikis.",
-    tags: ['Commons', 'Free license', 'Magh Mela']
+      "On Wikimedia Commons I share CC0 photography from Prayagraj's Magh Mela heritage series, while authoring 53+ Hindi Wikipedia edits (22 new articles) and creating Wikidata entries like Q142366253.",
+    tags: ['Hindi Wikipedia', 'Wikidata', 'Commons']
   },
   {
     id: 'community',
     kicker: 'Community',
     title: 'Opening the door wider',
     description:
-      'I support Hindi Wikipedia campaigns, maintain documentation on Meta-Wiki, and help students and first-time contributors find their first issue, first review, and first merged patch.',
-    tags: ['Hindi Wikipedia', 'Meta-Wiki', 'Mentorship']
+      'I co-organized Hacktoberfest Hack Day 3.0 (150+ participants), maintain Meta-Wiki tool docs, and mentor emerging developers and first-time contributors to land their first reviewed and merged patch.',
+    tags: ['Meta-Wiki', 'Hack Day 3.0', 'Mentorship']
   }
 ];
 
 export const wikimediaLinks = [
+  { label: 'Gerrit-It Analytics (47+ Merged)', href: 'https://gerrit-it.toolforge.org/#/user/rohitpal08' },
+  { label: 'Gerrit-It Verified Report', href: 'https://gerrit-it.toolforge.org/#/user/rohitpal08/report' },
   { label: 'WikiClub Tech UIT Team', href: 'https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Team' },
+  { label: 'WikiClub Tech UIT Achievements (#1)', href: 'https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Achievements' },
   { label: 'Hacktoberfest Hack Day 3.0', href: 'https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_3.0' },
-  { label: 'Hacktoberfest Hack Day 2.0', href: 'https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_2.0' },
-  { label: 'Hacktoberfest Hack Day 1.0', href: 'https://meta.wikimedia.org/wiki/WikiClub_Tech_%E2%80%93_UIT/Events/Hacktoberfest_Hack_Day_1.0' },
-  { label: 'Gerrit 20+ Merges Dashboard', href: profile.socials.gerrit },
+  { label: 'Gerrit 47+ Merges Dashboard', href: profile.socials.gerrit },
   { label: 'Meta-Wiki User Profile', href: profile.socials.meta },
+  { label: 'Hindi Wikipedia (53+ Edits)', href: 'https://hi.wikipedia.org/wiki/Special:Contributions/Rohitpal08' },
+  { label: 'Wikidata Contributions', href: 'https://www.wikidata.org/wiki/Special:Contributions/Rohitpal08' },
   { label: 'Phabricator Workspace', href: profile.socials.phabricator },
   { label: 'Commons Uploads Gallery', href: profile.socials.commons }
 ];
@@ -199,15 +202,15 @@ export const dossiers = [
     tone: 'green',
     eyebrow: 'Open source',
     title: 'Wikimedia & WikiClub Tech',
-    subtitle: 'Code, Commons, and Hacktoberfest.',
+    subtitle: '47+ merges, Hindi Wiki & Hack Day 3.0.',
     summary:
-      '20+ merged upstream Gerrit patches across MediaWiki core and Codex, WikiClub Tech UIT core team member, Hacktoberfest Hack Day co-organizer, and Commons documentation.',
+      '47+ merged upstream patches across 41 Wikimedia repos (MediaWiki Core, Parsoid, Pywikibot, Codex, skins), 53+ Hindi Wikipedia edits, Wikidata Q142366253, and Hacktoberfest Hack Day 3.0 co-organizer.',
     stats: [
-      { value: '20+', label: 'Gerrit merges' },
-      { value: 'Organizer', label: 'Hacktoberfest' },
-      { value: 'Core Team', label: 'WikiClub Tech' }
+      { value: '47+', label: 'Gerrit merges' },
+      { value: '41', label: 'repos impacted' },
+      { value: '53+', label: 'Hindi Wiki edits' }
     ],
-    tags: ['MediaWiki', 'Codex', 'WikiClub Tech', 'Hacktoberfest', 'Gerrit'],
+    tags: ['MediaWiki', 'Pywikibot', 'Codex', 'Hindi Wiki', 'Gerrit-It'],
     href: '/wikimedia'
   },
   {
@@ -309,14 +312,14 @@ export const timeline = [
   },
   {
     id: 'wikimedia',
-    date: '2025 — Present',
+    date: '2026 — Present',
     category: 'opensource',
     type: 'Open Source',
     title: 'Wikimedia & WikiClub Tech UIT — Code & Community',
-    org: 'Wikimedia Foundation Ecosystem · Gerrit',
+    org: 'Wikimedia Foundation Ecosystem · Gerrit & Hindi Wikipedia',
     summary:
-      '20+ merged Gerrit patches across MediaWiki, Codex and Community tools. Co-organizer of Hacktoberfest Hack Day 1.0, 2.0 & 3.0 at UIT. Merged Wikitermbase PR #88 and ContentTranslation patch #1347603.',
-    tags: ['20+ Merged Patches', 'Codex', 'MediaWiki', 'Gerrit', 'Commons'],
+      '47+ merged Gerrit patches across 41 Wikimedia repos (MediaWiki Core, Parsoid, Pywikibot, Codex, 13 extensions, 6 skins), 53+ Hindi Wikipedia edits (22 new articles), Wikidata Q142366253, and Co-Organizer of Hacktoberfest Hack Day 3.0.',
+    tags: ['47+ Merged Patches', '41 Repos', 'Pywikibot', 'Codex', 'Hindi Wiki (53+)'],
     link: '/wikimedia'
   },
   {

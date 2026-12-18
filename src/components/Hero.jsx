@@ -14,9 +14,9 @@ const devRoles = profile.typewriterRoles || [
 
 const ossRoles = [
   'WikiClub Tech UIT Team',
-  '20+ Gerrit Merges',
-  'MediaWiki Core Contributor',
-  'Codex UI Contributor',
+  '47+ Gerrit Merges',
+  '41 Wikimedia Repos',
+  'MediaWiki & Pywikibot',
   'Hacktoberfest Co-Organizer'
 ];
 
@@ -195,7 +195,7 @@ export default function Hero({ started, reduced }) {
             onClick={() => flipTo(0)}
             role="tab"
             aria-selected={activePage === 0}
-            title="Switch to Software Developer Profile"
+            title="Switch to Full-Stack Developer Profile"
           >
             <span className="persona-pill__dot" />
             <span>01 Developer</span>
@@ -231,7 +231,7 @@ export default function Hero({ started, reduced }) {
             <div className="hero__inner container">
               <div className="hero__copy">
                 <p className="hero__eyebrow">
-                  <span className="hero__pulse" /> Prayagraj, India <span className="hero__slash">/</span> Software Developer &amp; Systems Builder
+                  <span className="hero__pulse" /> Prayagraj, India <span className="hero__slash">/</span> Full-Stack Developer &amp; AI Builder
                 </p>
 
                 <h1 className="hero__title">
@@ -322,7 +322,7 @@ export default function Hero({ started, reduced }) {
                 </h1>
 
                 <p className="hero__lede">
-                  Core team member at <strong>WikiClub Tech UIT</strong> with <strong>20+ merged upstream production patches on Gerrit</strong> across MediaWiki core and Codex. Co-organizer of the <strong>Hacktoberfest Hack Day</strong> trilogy.
+                  Core team member at <strong>WikiClub Tech – UIT</strong> with <strong>47+ merged upstream patches across 41 Wikimedia repositories</strong> (MediaWiki Core, Parsoid, Pywikibot &amp; Codex) and <strong>53+ Hindi Wikipedia edits</strong>. Co-organizer of <strong>Hacktoberfest Hack Day 3.0</strong>.
                 </p>
 
                 <p className="hero__roles">
@@ -352,9 +352,9 @@ export default function Hero({ started, reduced }) {
                 </div>
 
                 <div className="hero__facts hero-oss__facts">
-                  <span><b>20+</b> Gerrit Merges</span>
-                  <span><b>Co-Organizer</b> Hacktoberfest 1.0–3.0</span>
-                  <span><b>Core Member</b> WikiClub Tech UIT</span>
+                  <span><b>47+</b> Gerrit Merges</span>
+                  <span><b>53+</b> Hindi Wiki Edits</span>
+                  <span><b>Co-Organizer</b> Hacktoberfest 3.0</span>
                 </div>
               </div>
 
@@ -375,7 +375,7 @@ export default function Hero({ started, reduced }) {
                     <i className="chip__dot chip__dot--green" /> WikiClub Tech UIT · Core Team
                   </span>
                   <span className="chip chip--br chip--oss">
-                    <i className="chip__dot chip__dot--green" /> 20+ Gerrit Merges · Codex
+                    <i className="chip__dot chip__dot--green" /> 47+ Gerrit Merges · 41 Repos
                   </span>
                   <span className="portrait__stamp portrait__stamp--oss">Wiki<br />Club</span>
                   <span className="portrait__ring portrait__ring--oss" aria-hidden="true" />
@@ -390,8 +390,8 @@ export default function Hero({ started, reduced }) {
       <div className="hero__foot container">
         <span className={`hero__foot-meta ${activePage === 1 ? 'hero__foot-meta--oss' : ''}`}>
           {activePage === 0
-            ? 'B.Tech CSE ’28 · United Institute of Technology'
-            : 'MediaWiki · Codex · Gerrit · Commons'}
+            ? 'Full-Stack Developer · React, Python, PHP, AI'
+            : 'MediaWiki · Pywikibot · Codex · Hindi Wiki'}
         </span>
         {activePage === 0 ? (
           <a className="hero__foot-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
