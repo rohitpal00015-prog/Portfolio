@@ -1,81 +1,7 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  aboutHighlights,
-  aboutRich,
-  belief,
-  education,
-  focusAreas,
-  metrics,
-  profile
-} from '../data';
+import { aboutRich, belief, education, focusAreas } from '../data';
 
-function Counter({ value, reduced }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (reduced) return undefined;
-    const match = String(value).match(/^(.*?)(\d[\d,]*)(.*)$/);
-    if (!match) return undefined;
-    const prefix = match[1];
-    const end = Number(match[2].replace(/,/g, ''));
-    const suffix = match[3];
-    const state = { number: 0 };
-    const node = ref.current;
-    if (!node) return undefined;
-
-    const trigger = ScrollTrigger.create({
-      trigger: node,
-      start: 'top 95%',
-      once: true,
-      onEnter: () => {
-        gsap.to(state, {
-          number: end,
-          duration: 1.2,
-          ease: 'power2.out',
-          onUpdate: () => {
-            node.textContent = prefix + Math.round(state.number).toLocaleString('en-US') + suffix;
-          }
-        });
-      }
-    });
-
-    return () => trigger.kill();
-  }, [value, reduced]);
-
-  return <span ref={ref}>{value}</span>;
-}
-
-export default function About({ reduced }) {
-  const stats = [
-    {
-      value: metrics.projectsCount,
-      label: 'Products built & shipped',
-      theme: 'emerald',
-      meaning: 'Shipping & Growth'
-    },
-    {
-      value: metrics.hackathonsFinalist,
-      label: 'Hackathon finals',
-      theme: 'amber',
-      meaning: 'Podiums & Victory'
-    },
-    {
-      value: metrics.ambassadorPool,
-      label: 'Developer community reach',
-      theme: 'blue',
-      meaning: 'Scale & Community'
-    },
-    {
-      value: metrics.gerritMerges,
-      label: 'Merged Gerrit patches',
-      theme: 'rose',
-      meaning: '41 Repos Impacted'
-    }
-  ];
-
+export default function About() {
   return (
     <section id="about" className="band">
       <div className="container">
@@ -83,14 +9,14 @@ export default function About({ reduced }) {
           <div>
             <p className="spec-kicker">
               <span className="spec-kicker__num">01</span>
-              <span>About &amp; Principles</span>
+              <span>Background &amp; Engineering Focus</span>
             </p>
             <h2 className="band-title">
               Engineer by <em>craft</em>,<br />builder by instinct.
             </h2>
           </div>
           <p className="band-note">
-            Rooted in Prayagraj, Uttar Pradesh — shipping production React, Python &amp; AI systems alongside upstream open source and state cyber forensics.
+            Combining full-stack product engineering, multilingual AI workflows, and open-source infrastructure for real communities.
           </p>
         </div>
 
@@ -114,8 +40,6 @@ export default function About({ reduced }) {
           </aside>
 
           <div className="about-main">
-            <p className="about-lede">{profile.aboutShort}</p>
-
             <p className="about-body">
               {aboutRich.map((part, partIndex) =>
                 part.tone ? (
@@ -129,53 +53,8 @@ export default function About({ reduced }) {
             <div className="about-now">
               <span className="pulse-dot" style={{ marginTop: '6px' }} />
               <p>
-                <strong>Currently —</strong> building ShilpSetu and full-stack AI systems while shipping
-                production interfaces at Heisyn. In parallel, authoring MediaWiki, Pywikibot &amp; Codex patches (47+ merged),
-                expanding Hindi Wikipedia (53+ edits), and documenting Prayagraj's heritage on Wikimedia Commons.
+                <strong>Currently —</strong> developing ShilpSetu (voice-first artisan marketplace) and shipping production React/Node features at Heisyn Pvt. Ltd.
               </p>
-            </div>
-
-            <div className="about-stats-grid">
-              {stats.map((stat) => (
-                <div className={`stat-tile stat-tile--${stat.theme}`} key={stat.label}>
-                  <span className="stat-tile__kicker">{stat.meaning}</span>
-                  <span className="stat-tile__val">
-                    <Counter value={stat.value} reduced={reduced} />
-                  </span>
-                  <span className="stat-tile__label">{stat.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="pillars-grid">
-              {aboutHighlights.map((item, itemIndex) => {
-                const internal = item.href?.startsWith('/');
-                const CardTag = internal ? Link : item.href ? 'a' : 'article';
-                const linkProps = internal
-                  ? { to: item.href }
-                  : item.href
-                    ? { href: item.href, ...(item.external ? { target: '_blank', rel: 'noreferrer' } : {}) }
-                    : {};
-                return (
-                  <CardTag
-                    className={`pillar-card pillar-card--${item.tone}`}
-                    key={item.title}
-                    {...linkProps}
-                  >
-                    <div className="pillar-card__head">
-                      <span className="pillar-card__kicker">
-                        {String(itemIndex + 1).padStart(2, '0')} · {item.kicker}
-                      </span>
-                      {item.stat && <span className="pillar-card__stat">{item.stat}</span>}
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    {item.href && (
-                      <span className="pillar-card__cta">{item.action} ↗</span>
-                    )}
-                  </CardTag>
-                );
-              })}
             </div>
 
             <div className="focus-ledger" aria-label="Core engineering focus areas">
@@ -191,6 +70,25 @@ export default function About({ reduced }) {
                   </div>
                 </article>
               ))}
+            </div>
+
+            <div className="honors-strip" aria-label="Selected highlights">
+              <Link className="honor-chip" to="/resume">
+                <span>Fellowship</span>
+                <strong>Samsung ISWDP Cohort 9 ↗</strong>
+              </Link>
+              <a className="honor-chip" href="https://prayagrajrooms.in" target="_blank" rel="noreferrer">
+                <span>Founded Startup</span>
+                <strong>Prayagraj Rooms ↗</strong>
+              </a>
+              <a className="honor-chip" href="https://lnkd.in/p/gvAK4ghJ" target="_blank" rel="noreferrer">
+                <span>Brand &amp; Web</span>
+                <strong>Vindhya Millets (FPC) ↗</strong>
+              </a>
+              <Link className="honor-chip" to="/hackathons">
+                <span>Campus Council</span>
+                <strong>UIT Coding Club (500+) ↗</strong>
+              </Link>
             </div>
           </div>
         </div>

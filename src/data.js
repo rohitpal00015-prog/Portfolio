@@ -236,15 +236,15 @@ export const timeline = [
     link: '/hackathons'
   },
   {
-    id: 'shilpsetu-sih',
+    id: 'shilpsetu-spark',
     date: 'Nov 2026 — Present',
     category: 'hackathon',
     type: 'National Build',
-    title: 'ShilpSetu — SIH 2026 & SPARK 2 SCALE',
-    org: 'Team CyberEye · Smart India Hackathon',
+    title: 'ShilpSetu — SPARK 2 SCALE 2026',
+    org: 'Team CyberEye · National Build',
     summary:
-      'Leading a voice-first, offline-first artisan marketplace across two national problem statements, built with Flutter, FastAPI, Gemini 2.5 and Groq.',
-    tags: ['SIH 2026', 'Flutter', 'FastAPI', 'Gemini 2.5'],
+      'Leading a voice-first, offline-first artisan marketplace for SPARK 2 SCALE 2026 (PS44), built with Flutter, FastAPI, Gemini 2.5 and Groq.',
+    tags: ['SPARK 2 SCALE', 'Flutter', 'FastAPI', 'Gemini 2.5'],
     link: 'https://github.com/rohitpal00015-prog/shilpsetu'
   },
   {

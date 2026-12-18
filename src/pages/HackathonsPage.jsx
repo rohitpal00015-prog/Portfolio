@@ -47,10 +47,10 @@ export default function HackathonsPage({ reduced }) {
         <>
           Core organizing team and Executive Council at <strong>UIT Coding Club (UCC)</strong>, spearheading
           <strong> Code Aarambh 2026 (500+ student coders), Code Utsav 2026, and Code Gyan 4.0</strong> — plus
-          national hackathon podiums at <strong>SIH 2026 &amp; GDG</strong>.
+          national hackathon podiums at <strong>SRM BUILDS 7.0 &amp; GDG</strong>.
         </>
       }
-      tags={['UIT Coding Club (UCC)', 'Code Aarambh (500+)', 'Code Utsav', 'Code Gyan', 'SIH 2026', 'Leadership']}
+      tags={['UIT Coding Club (UCC)', 'Code Aarambh (500+)', 'Code Utsav', 'Code Gyan', 'SRM BUILDS 7.0', 'Leadership']}
       meta={[
         { label: 'UCC Leadership', value: 'Core Team & Organizer' },
         { label: 'Largest Contest', value: '500+ Coders (Aarambh)' },

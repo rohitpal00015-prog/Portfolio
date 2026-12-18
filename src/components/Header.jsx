@@ -5,30 +5,6 @@ import { lockScroll, scrollToTarget, unlockScroll } from '../lib/scroll';
 
 const sections = ['home', 'about', 'work', 'dossiers', 'timeline', 'stack', 'credentials', 'contact'];
 
-function HeaderClock() {
-  const [time, setTime] = useState('');
-
-  useEffect(() => {
-    const fmt = () =>
-      new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).format(new Date());
-    setTime(fmt());
-    const id = window.setInterval(() => setTime(fmt()), 15000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return (
-    <span className="header-clock" title="Prayagraj Local Time (IST)">
-      <span className="pulse-dot" />
-      <span>IN · {time}</span>
-    </span>
-  );
-}
-
 export default function Header({ theme, onToggleTheme, onOpenCommand }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
@@ -128,7 +104,6 @@ export default function Header({ theme, onToggleTheme, onOpenCommand }) {
           </nav>
 
           <div className="header-controls">
-            <HeaderClock />
             <button
               type="button"
               className="cmd-trigger"

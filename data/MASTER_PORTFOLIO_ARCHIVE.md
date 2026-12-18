@@ -27,7 +27,7 @@
 5. `B.Tech CSE Student @ UIT`
 
 ### Bio & Philosophy
-> *"Pre-final year Computer Science student at United Institute of Technology building production full-stack and AI products. Currently developing ShilpSetu for SIH 2026, shipping web apps for real clients, and contributing merged code to Wikimedia open source. My goal is to build software that is reliable, secure, scalable, and easy to use."*
+> *"Pre-final year Computer Science student at United Institute of Technology building production full-stack and AI products. Currently developing ShilpSetu, shipping web apps for real clients, and contributing merged code to Wikimedia open source. My goal is to build software that is reliable, secure, scalable, and easy to use."*
 
 ---
 
@@ -129,9 +129,9 @@
 
 ### 1. ShilpSetu — Voice-First AI Marketplace
 - **Category**: AI & Products (`python-ai`)
-- **Badge**: SIH 2026 · PS-26090 · Team CyberEye
+- **Badge**: SPARK 2 SCALE · PS44 · Team CyberEye
 - **Tech Stack**: Flutter, FastAPI, Gemini 2.5, Groq, Offline-first
-- **Description**: Voice-first, offline-first marketplace helping India's 7M+ artisans sell online without typing, studio photography, or English listings. Built for Smart India Hackathon 2026 (PS-26090) and SPARK 2 SCALE 2026 (PS44).
+- **Description**: Voice-first, offline-first marketplace helping India's 7M+ artisans sell online without typing, studio photography, or English listings. Built for SPARK 2 SCALE 2026 (PS44).
 - **Highlights**: 11-language snap-and-speak cataloging, AI photo cleanup, bilingual SEO listings, deferred-sync offline flows.
 - **GitHub**: [shilpsetu](https://github.com/rohitpal00015-prog/shilpsetu) · [prototype](https://github.com/rohitpal00015-prog/shilpsetu-prototype)
 - **Image**: `assets/images/projects/shilpsetu-cover.webp`
@@ -279,7 +279,7 @@
 
 ## 8. 🏆 Hackathons, Summits & Leadership Archive (22 Milestones)
 
-1. **ShilpSetu — SIH 2026 & SPARK 2 SCALE 2026** (Nov 2026 — Present) — Team CyberEye lead; voice-first, offline-first artisan marketplace built with Flutter, FastAPI, Gemini 2.5, and Groq (PS-26090 / PS44).
+1. **ShilpSetu — SPARK 2 SCALE 2026** (Nov 2026 — Present) — Team CyberEye lead; voice-first, offline-first artisan marketplace built with Flutter, FastAPI, Gemini 2.5, and Groq (PS44).
 2. **Vindhya Millets — Web & Digital Strategy Lead** (Sept 2026 — Present) — Brand website, catalog, and digital outreach for Citiblock FPC (Vindhya Millets).
 3. **DevFest Prayagraj 2026 Website** — Built the official event site (React, TypeScript, Tailwind, GSAP) for GDG Prayagraj.
 4. **GDG Prayagraj Vibe Coding Hackathon 2026** (31 July 2026) — Built Agentic AI Browser Extension in 2 hours; Certificate of Achievement.

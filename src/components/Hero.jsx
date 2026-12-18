@@ -2,247 +2,99 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { asset, metrics, profile } from '../data';
 import { scrollToTarget } from '../lib/scroll';
-import Marquee from './Marquee';
-
-const LENSES = [
-  {
-    id: 'builder',
-    tone: 'accent',
-    tab: '01 / Full-Stack & AI',
-    status: profile.status,
-    titleSolid: 'ROHIT',
-    titleOutline: 'PAL',
-    serifTag: 'builds systems',
-    devaTag: 'शिल्पसेतु',
-    lede: (
-      <>
-        Full-Stack Developer &amp; AI Builder based in <strong>Prayagraj, India</strong> — shipping
-        production interfaces at <strong>Heisyn</strong>, leading <strong>ShilpSetu (SIH 2026)</strong>,
-        and engineering fast React, Next.js, Python &amp; FastAPI applications.
-      </>
-    ),
-    roles: profile.typewriterRoles,
-    rolePrefix: 'Active Role —',
-    primaryCta: { label: 'Explore 16 Builds', href: '#work', scroll: true },
-    secondaryCta: { label: 'Full Résumé', to: '/resume' },
-    badgeLeft: 'SIH 2026 · Team CyberEye',
-    badgeRight: 'React · FastAPI · Gemini',
-    telemetry: [
-      { value: metrics.projectsCount || '20+', label: 'Products Built' },
-      { value: metrics.hackathonsFinalist || '3x', label: 'National Finalist' },
-      { value: metrics.ambassadorPool || '1,000+', label: 'Community Reach' },
-      { value: metrics.verifiedCredentials || '8+', label: 'Verified Awards' }
-    ]
-  },
-  {
-    id: 'wikimedia',
-    tone: 'green',
-    tab: '02 / Wikimedia #1',
-    status: 'WikiClub Tech UIT · Core Team',
-    titleSolid: 'ROHIT',
-    titleOutline: 'PAL08',
-    serifTag: 'ships upstream',
-    devaTag: 'हिन्दी विकिपीडिया',
-    lede: (
-      <>
-        Rank #1 upstream contributor on the <strong>WikiClub Tech – UIT</strong> ledger with{' '}
-        <strong>47+ merged Gerrit patches across 41 Wikimedia repositories</strong> (MediaWiki Core,
-        Parsoid, Pywikibot &amp; Codex), <strong>53+ Hindi Wikipedia edits</strong>, and Hacktoberfest 3.0 co-organizer.
-      </>
-    ),
-    roles: [
-      '47+ Merged Gerrit Patches',
-      '41 Wikimedia Repositories',
-      'MediaWiki Core & Parsoid',
-      '14 Pywikibot Merges',
-      '53+ Hindi Wikipedia Edits'
-    ],
-    rolePrefix: 'Upstream —',
-    primaryCta: { label: 'Open Wikimedia Dossier', to: '/wikimedia' },
-    secondaryCta: { label: 'Gerrit-It Report ↗', external: 'https://gerrit-it.toolforge.org/#/user/rohitpal08' },
-    badgeLeft: 'WikiClub Tech UIT · #1',
-    badgeRight: '47+ Merges · 41 Repos',
-    telemetry: [
-      { value: '47+', label: 'Merged Patches' },
-      { value: '41', label: 'Repos Impacted' },
-      { value: '53+', label: 'Hindi Wiki Edits' },
-      { value: '150+', label: 'Hack Day 3.0' }
-    ]
-  },
-  {
-    id: 'fellowship',
-    tone: 'amber',
-    tab: '03 / Cyber Fellow',
-    status: 'UP Police · APCSIP/2026/794',
-    titleSolid: 'CYBER',
-    titleOutline: 'FELLOW',
-    serifTag: 'in the field',
-    devaTag: 'उत्तर प्रदेश पुलिस',
-    lede: (
-      <>
-        Selected for the official <strong>15-day UP Police Cyber Security Fellowship (APCSIP-2026)</strong>{' '}
-        at Amroha Police Cyber Crime Cell under <strong>DSP Anjali Kataria</strong> — OSINT reconnaissance,
-        CDR/IPDR analysis, malware forensics &amp; IT Act 2000 / DPDP Act compliance.
-      </>
-    ),
-    roles: [
-      'OSINT & Digital Footprints',
-      'CDR / IPDR Cell Analysis',
-      'Android APK & Malware Forensics',
-      'IT Act 2000 & DPDP Act 2023'
-    ],
-    rolePrefix: 'Domain —',
-    primaryCta: { label: 'Read Police Case File', to: '/fellowship' },
-    secondaryCta: { label: 'Inspect Certificates', to: '/certificates' },
-    badgeLeft: 'APCSIP/2026/794',
-    badgeRight: 'OSINT · DFIR · Forensics',
-    telemetry: [
-      { value: '15', label: 'Days in Cyber Cell' },
-      { value: '13', label: 'Field Ops Logged' },
-      { value: '12', label: 'Officers & Experts' },
-      { value: '8', label: 'Selection Gates' }
-    ]
-  }
-];
-
-const tickerItems = [
-  'Wikimedia Gerrit · 47+ Merged Patches',
-  'SIH 2026 · ShilpSetu (Team CyberEye)',
-  'UP Police Cyber Fellow · APCSIP-2026',
-  'Heisyn Pvt. Ltd. · Full-Stack Intern',
-  'UIT Coding Club · Executive Council (500+ Coders)',
-  'DevFest Prayagraj ’26 · Web Platform',
-  'Hindi Wikipedia · 53+ Edits · 22 Articles',
-  'Hacktoberfest Hack Day 3.0 · Co-Organizer'
-];
 
 export default function Hero({ reduced }) {
-  const [lensIndex, setLensIndex] = useState(0);
   const [roleIndex, setRoleIndex] = useState(0);
-
-  const lens = LENSES[lensIndex];
-
-  useEffect(() => {
-    setRoleIndex(0);
-  }, [lensIndex]);
+  const roles = profile.typewriterRoles || ['Full-Stack Developer'];
 
   useEffect(() => {
     if (reduced) return undefined;
     const id = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % lens.roles.length);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
     }, 2600);
     return () => window.clearInterval(id);
-  }, [lens.roles.length, reduced]);
+  }, [roles.length, reduced]);
 
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" style={{ paddingBottom: 'clamp(40px, 5vw, 68px)' }}>
       <div className="container">
-        <div className="hero__topbar">
-          <div className="hero__coords">
-            <span className="spec-kicker__num">00</span>
-            <span>25.4358° N, 81.8463° E · Prayagraj, UP, India</span>
-          </div>
-
-          <div className="hero__lens-tabs" role="tablist" aria-label="Profile identity lens">
-            {LENSES.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={lensIndex === idx}
-                data-tone={item.tone}
-                className={`lens-tab ${lensIndex === idx ? 'is-active' : ''}`}
-                onClick={() => setLensIndex(idx)}
-              >
-                <span className={`tone-dot tone-dot--${item.tone}`} />
-                <span>{item.tab}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="hero__grid">
+        <div className="hero__grid" style={{ paddingBottom: 0 }}>
           <div>
             <div className="hero__status-pill">
               <span className="pulse-dot" />
-              <span>{lens.status}</span>
-              <span className="hero__deva-tag deva" lang="hi">{lens.devaTag}</span>
+              <span>{profile.status} · Prayagraj, IN</span>
+              <span className="hero__deva-tag deva" lang="hi">शिल्पसेतु</span>
             </div>
 
             <h1 className="hero__title">
               <span className="hero__title-row">
-                <span>{lens.titleSolid}</span>
-                <span className="hero__title-outline">{lens.titleOutline}</span>
+                <span>ROHIT</span>
+                <span className="hero__title-outline">PAL</span>
               </span>
-              <span className="hero__title-serif">{lens.serifTag}.</span>
+              <span className="hero__title-serif">builds reliable software.</span>
             </h1>
 
-            <p className="hero__lede">{lens.lede}</p>
+            <p className="hero__lede">
+              Full-Stack Developer &amp; AI Builder from Prayagraj, India — shipping production interfaces at{' '}
+              <strong>Heisyn</strong>, leading <strong>ShilpSetu</strong>, and maintaining upstream open source at <strong>Wikimedia</strong>.
+            </p>
 
             <div className="hero__role-line">
-              <span className="hero__role-prefix">{lens.rolePrefix}</span>
-              <span className="hero__role-value" key={lens.roles[roleIndex]}>
-                {lens.roles[roleIndex]}
+              <span className="hero__role-prefix">Focus —</span>
+              <span className="hero__role-value" key={roles[roleIndex]}>
+                {roles[roleIndex]}
               </span>
             </div>
 
             <div className="hero__actions">
-              {lens.primaryCta.scroll ? (
-                <a
-                  href={lens.primaryCta.href}
-                  className="btn btn--primary"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToTarget(lens.primaryCta.href);
-                  }}
-                >
-                  {lens.primaryCta.label} <span aria-hidden="true">↘</span>
-                </a>
-              ) : (
-                <Link className="btn btn--primary" to={lens.primaryCta.to}>
-                  {lens.primaryCta.label} <span aria-hidden="true">↗</span>
-                </Link>
-              )}
-
-              {lens.secondaryCta.external ? (
-                <a
-                  className="btn btn--ghost"
-                  href={lens.secondaryCta.external}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {lens.secondaryCta.label}
-                </a>
-              ) : (
-                <Link className="btn btn--ghost" to={lens.secondaryCta.to}>
-                  {lens.secondaryCta.label} <span aria-hidden="true">↗</span>
-                </Link>
-              )}
-
+              <a
+                href="#work"
+                className="btn btn--primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget('#work');
+                }}
+              >
+                Explore Projects ↘
+              </a>
+              <Link className="btn btn--ghost" to="/resume">
+                Full Résumé ↗
+              </Link>
               <a
                 className="btn btn--ghost"
                 href={asset(profile.resume)}
                 target="_blank"
                 rel="noreferrer"
               >
-                PDF Résumé <span aria-hidden="true">↘</span>
+                PDF Résumé ↘
               </a>
             </div>
 
+            {/* Single Canonical Top-Level Telemetry Bar */}
             <div className="hero__telemetry" aria-label="Key verified metrics">
-              {lens.telemetry.map((item) => (
-                <div className="telemetry-cell" key={item.label}>
-                  <strong>{item.value}</strong>
-                  <span>{item.label}</span>
-                </div>
-              ))}
+              <div className="telemetry-cell">
+                <strong>{metrics.projectsCount}</strong>
+                <span>Products Shipped</span>
+              </div>
+              <div className="telemetry-cell">
+                <strong>{metrics.gerritMerges}</strong>
+                <span>Gerrit Merges (41 Repos)</span>
+              </div>
+              <div className="telemetry-cell">
+                <strong>{metrics.hackathonsFinalist}</strong>
+                <span>National Finalist</span>
+              </div>
+              <div className="telemetry-cell">
+                <strong>{metrics.policeFellowshipDays}</strong>
+                <span>UP Police Cyber Fellow</span>
+              </div>
             </div>
           </div>
 
           <aside className="specimen-card" aria-label="Rohit Pal portrait specimen">
             <div className="specimen-card__head">
               <span>SPECIMEN // RP-08</span>
-              <span>B.TECH CSE · 2024–2028</span>
+              <span>UIT · B.TECH CSE</span>
             </div>
 
             <div className="specimen-card__frame">
@@ -254,8 +106,8 @@ export default function Hero({ reduced }) {
                 fetchPriority="high"
               />
               <div className="specimen-card__badge">
-                <span>{lens.badgeLeft}</span>
-                <span style={{ opacity: 0.78 }}>{lens.badgeRight}</span>
+                <span>ShilpSetu · Team CyberEye</span>
+                <span style={{ opacity: 0.78 }}>WikiClub Tech #1</span>
               </div>
             </div>
 
@@ -276,8 +128,6 @@ export default function Hero({ reduced }) {
           </aside>
         </div>
       </div>
-
-      <Marquee items={tickerItems} speed={42} />
     </section>
   );
 }

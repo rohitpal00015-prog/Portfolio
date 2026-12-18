@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   archiveProjects,
   asset,
   categoryLabel,
-  featuredProjects,
   initials,
   profile
 } from '../data';
@@ -41,7 +40,7 @@ function ProjectVisual({ project }) {
       </div>
       <div className="work-blueprint-cover__initials">{initials(project.title)}</div>
       <div className="work-blueprint-cover__chips">
-        {project.techStack.map((tech) => (
+        {project.techStack.slice(0, 4).map((tech) => (
           <span key={tech}>{tech}</span>
         ))}
       </div>
@@ -50,16 +49,30 @@ function ProjectVisual({ project }) {
 }
 
 export default function Work() {
-  const [spotIndex, setSpotIndex] = useState(0);
   const [filter, setFilter] = useState('all');
+  const [selectedId, setSelectedId] = useState(archiveProjects[0]?.id);
   const [modalProject, setModalProject] = useState(null);
+  const mobileTrackRef = useRef(null);
 
-  const activeSpot = featuredProjects[spotIndex] || featuredProjects[0];
+  const visibleProjects = useMemo(
+    () =>
+      filter === 'all'
+        ? archiveProjects
+        : archiveProjects.filter((project) => project.category === filter),
+    [filter]
+  );
 
-  const visibleArchive =
-    filter === 'all'
-      ? archiveProjects
-      : archiveProjects.filter((project) => project.category === filter);
+  useEffect(() => {
+    if (!visibleProjects.some((p) => p.id === selectedId)) {
+      setSelectedId(visibleProjects[0]?.id || null);
+    }
+  }, [selectedId, visibleProjects]);
+
+  const activeIndex = Math.max(
+    0,
+    visibleProjects.findIndex((p) => p.id === selectedId)
+  );
+  const activeProject = visibleProjects[activeIndex] || visibleProjects[0];
 
   useEffect(() => {
     if (!modalProject) return undefined;
@@ -74,6 +87,18 @@ export default function Work() {
     };
   }, [modalProject]);
 
+  const stepProject = (dir) => {
+    if (!visibleProjects.length) return;
+    const nextIdx = (activeIndex + dir + visibleProjects.length) % visibleProjects.length;
+    setSelectedId(visibleProjects[nextIdx].id);
+  };
+
+  const scrollMobileTrack = (dir) => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 320, behavior: 'smooth' });
+  };
+
   return (
     <section id="work" className="band">
       <div className="container">
@@ -81,130 +106,18 @@ export default function Work() {
           <div>
             <p className="spec-kicker">
               <span className="spec-kicker__num">02</span>
-              <span>Selected Builds &amp; Full Lab</span>
+              <span>Selected &amp; Complete Projects ({archiveProjects.length})</span>
             </p>
             <h2 className="band-title">
               Proof, not <em>promises</em>.
             </h2>
           </div>
           <p className="band-note">
-            Interactive spotlight on 8 flagship systems, followed by the complete filterable catalog of all {archiveProjects.length} shipped projects across AI, full-stack, Wikimedia tooling, and security.
+            Scroll inside the compact directory to inspect all {archiveProjects.length} shipped products across AI, full-stack systems, community platforms, and cybersecurity.
           </p>
         </div>
 
-        {/* Interactive Featured Case-Study Stage */}
-        {activeSpot && (
-          <div className="work-spotlight" aria-label="Featured project spotlight">
-            <div className="work-spotlight__visual">
-              <ProjectVisual project={activeSpot} />
-            </div>
-
-            <div className="work-spotlight__body">
-              <div className="work-spotlight__meta">
-                <span>
-                  {String(spotIndex + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')} · {categoryLabel[activeSpot.category]}
-                </span>
-                <span className="work-spotlight__badge">{activeSpot.badge}</span>
-              </div>
-
-              <h3>{activeSpot.title}</h3>
-              <p className="work-spotlight__desc">{activeSpot.description}</p>
-
-              {activeSpot.highlights && (
-                <ul className="work-spotlight__highlights">
-                  {activeSpot.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="work-spotlight__stack">
-                {activeSpot.techStack.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-
-              <div className="work-spotlight__actions">
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                  {activeSpot.demo &&
-                    (activeSpot.demo.startsWith('/') ? (
-                      <Link className="btn btn--primary btn--sm" to={activeSpot.demo}>
-                        Open dossier ↗
-                      </Link>
-                    ) : (
-                      <a
-                        className="btn btn--primary btn--sm"
-                        href={activeSpot.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Live site ↗
-                      </a>
-                    ))}
-                  {activeSpot.github && (
-                    <a
-                      className="btn btn--ghost btn--sm"
-                      href={activeSpot.github}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Source code ↗
-                    </a>
-                  )}
-                </div>
-
-                <div className="work-spotlight__nav">
-                  <button
-                    type="button"
-                    className="btn btn--sm btn--ghost"
-                    onClick={() =>
-                      setSpotIndex((i) => (i - 1 + featuredProjects.length) % featuredProjects.length)
-                    }
-                    aria-label="Previous featured project"
-                  >
-                    ← Prev
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn--sm btn--ghost"
-                    onClick={() => setSpotIndex((i) => (i + 1) % featuredProjects.length)}
-                    aria-label="Next featured project"
-                  >
-                    Next →
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Featured Switcher Tabs */}
-        <div className="work-tabs" role="tablist" aria-label="Featured projects">
-          {featuredProjects.map((project, idx) => (
-            <button
-              key={project.id}
-              type="button"
-              role="tab"
-              aria-selected={spotIndex === idx}
-              className={`work-tab ${spotIndex === idx ? 'is-active' : ''}`}
-              onClick={() => setSpotIndex(idx)}
-            >
-              <span className="work-tab__idx">
-                {String(idx + 1).padStart(2, '0')} · {project.badge}
-              </span>
-              <span className="work-tab__name">{project.title}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Complete 16-Project Archive */}
         <div className="archive-bar">
-          <div>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 700 }}>
-              Complete Project Archive ({visibleArchive.length})
-            </h3>
-          </div>
-
           <div className="filter-pills" role="group" aria-label="Filter projects by category">
             {filters.map((f) => {
               const count =
@@ -225,72 +138,195 @@ export default function Work() {
               );
             })}
           </div>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+            Scroll list to browse · {visibleProjects.length} shown
+          </span>
         </div>
 
-        <div className="archive-grid">
-          {visibleArchive.map((project) => (
-            <article className="proj-card" key={project.id}>
-              <div className="proj-card__top">
-                <span className="proj-card__cat">
-                  {categoryLabel[project.category]} · {project.badge}
+        {/* Desktop Compact Bounded Master-Detail Workbench */}
+        {activeProject && (
+          <div className="work-workbench" aria-label="Interactive project explorer">
+            <div className="work-rail" role="listbox" aria-label="Project list">
+              {visibleProjects.map((project, idx) => {
+                const isActive = project.id === activeProject.id;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    className={`work-rail__item ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setSelectedId(project.id)}
+                  >
+                    <div className="work-rail__meta">
+                      <span>{String(idx + 1).padStart(2, '0')} · {project.badge}</span>
+                      {project.isLive && <span>● Live</span>}
+                    </div>
+                    <div className="work-rail__title">{project.title}</div>
+                    <div className="work-rail__stack">
+                      {project.techStack.slice(0, 3).join(' · ')}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="work-stage">
+              <div className="work-spotlight__meta">
+                <span>
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(visibleProjects.length).padStart(2, '0')} · {categoryLabel[activeProject.category]}
                 </span>
-                {project.isLive && (
-                  <span className="proj-card__live">
-                    <span className="tone-dot tone-dot--green" /> Live
-                  </span>
-                )}
+                <span className="work-spotlight__badge">{activeProject.badge}</span>
               </div>
 
-              <h4>{project.title}</h4>
-              <p>{project.description}</p>
+              <div className="work-stage__top">
+                <div className="work-spotlight__visual">
+                  <ProjectVisual project={activeProject} />
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <h3>{activeProject.title}</h3>
+                  <p className="work-spotlight__desc">{activeProject.description}</p>
+                </div>
+              </div>
 
-              <div className="proj-card__stack">
-                {project.techStack.map((tech) => (
+              {activeProject.highlights && (
+                <ul className="work-spotlight__highlights">
+                  {activeProject.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="work-spotlight__stack">
+                {activeProject.techStack.map((tech) => (
                   <span key={tech}>{tech}</span>
                 ))}
               </div>
 
-              <div className="proj-card__foot">
-                <div className="proj-card__links">
-                  {project.demo &&
-                    (project.demo.startsWith('/') ? (
-                      <Link to={project.demo}>Dossier ↗</Link>
+              <div className="work-spotlight__actions">
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                  {activeProject.demo &&
+                    (activeProject.demo.startsWith('/') ? (
+                      <Link className="btn btn--primary btn--sm" to={activeProject.demo}>
+                        Open dossier ↗
+                      </Link>
                     ) : (
-                      <a href={project.demo} target="_blank" rel="noreferrer">Live ↗</a>
+                      <a
+                        className="btn btn--primary btn--sm"
+                        href={activeProject.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Live site ↗
+                      </a>
                     ))}
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+                  {activeProject.github && (
+                    <a
+                      className="btn btn--ghost btn--sm"
+                      href={activeProject.github}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Source code ↗
+                    </a>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className="proj-card__inspect"
-                  onClick={() => setModalProject(project)}
-                >
-                  Spec Sheet →
-                </button>
+
+                <div className="work-spotlight__nav">
+                  <button
+                    type="button"
+                    className="btn btn--sm btn--ghost"
+                    onClick={() => stepProject(-1)}
+                    aria-label="Previous project"
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--sm btn--ghost"
+                    onClick={() => stepProject(1)}
+                    aria-label="Next project"
+                  >
+                    Next →
+                  </button>
+                </div>
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Compact Horizontal Snap Carousel */}
+        <div className="work-mobile-carousel">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+              Swipe horizontally ({visibleProjects.length} projects)
+            </span>
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <button type="button" className="btn btn--sm btn--ghost" onClick={() => scrollMobileTrack(-1)} aria-label="Scroll left">
+                ←
+              </button>
+              <button type="button" className="btn btn--sm btn--ghost" onClick={() => scrollMobileTrack(1)} aria-label="Scroll right">
+                →
+              </button>
+            </div>
+          </div>
+
+          <div className="work-mobile-track" ref={mobileTrackRef}>
+            {visibleProjects.map((project) => (
+              <article className="work-mobile-card" key={project.id}>
+                <div className="work-spotlight__visual">
+                  <ProjectVisual project={project} />
+                </div>
+                <div className="work-spotlight__meta">
+                  <span>{categoryLabel[project.category]}</span>
+                  <span className="work-spotlight__badge">{project.badge}</span>
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: 700 }}>
+                  {project.title}
+                </h3>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>{project.description}</p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--border)' }}>
+                  <div style={{ display: 'flex', gap: '10px', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
+                    {project.demo &&
+                      (project.demo.startsWith('/') ? (
+                        <Link to={project.demo}>Dossier ↗</Link>
+                      ) : (
+                        <a href={project.demo} target="_blank" rel="noreferrer">Live ↗</a>
+                      ))}
+                    {project.github && (
+                      <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--accent)' }}
+                    onClick={() => setModalProject(project)}
+                  >
+                    Details →
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         <div className="github-strip">
           <div>
-            <h4>Looking for deeper commits, experimental CLI tools &amp; forks?</h4>
-            <p>All active development, upstream Gerrit patches, and research code are versioned publicly.</p>
+            <h4>Looking for deeper commits, CLI tools &amp; forks?</h4>
+            <p>All repositories, research code, and Wikimedia patchsets are versioned publicly.</p>
           </div>
           <a
-            className="btn btn--primary"
+            className="btn btn--primary btn--sm"
             href={profile.socials.github}
             target="_blank"
             rel="noreferrer"
           >
-            Explore GitHub Repositories ↗
+            Explore GitHub ↗
           </a>
         </div>
       </div>
 
-      {/* Spec Sheet Modal */}
+      {/* Mobile / Search Quick Spec Modal */}
       {modalProject && (
         <div
           className="proj-modal-backdrop"
@@ -319,7 +355,7 @@ export default function Work() {
               <ProjectVisual project={modalProject} />
             </div>
 
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 800 }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 800 }}>
               {modalProject.title}
             </h3>
             <p style={{ color: 'var(--text-soft)', lineHeight: 1.65 }}>

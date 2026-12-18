@@ -1,35 +1,29 @@
 import { useState } from 'react';
 import { stackGroups } from '../data';
-import Marquee from './Marquee';
-
-const marqueeItems = [
-  'React 19', 'Next.js', 'TypeScript', 'Node.js', 'FastAPI', 'Flutter',
-  'PostgreSQL', 'Gemini 2.5', 'Groq', 'GSAP', 'Lenis', 'Vue.js Codex', 'Pywikibot', 'Supabase'
-];
 
 export default function Stack() {
   const [activeId, setActiveId] = useState(stackGroups[0].id);
   const current = stackGroups.find((g) => g.id === activeId) || stackGroups[0];
 
   return (
-    <section id="stack" className="band" style={{ paddingBottom: 0 }}>
-      <div className="container" style={{ paddingBottom: 'clamp(48px, 6vw, 76px)' }}>
+    <section id="stack" className="band">
+      <div className="container">
         <div className="band-head">
           <div>
             <p className="spec-kicker">
               <span className="spec-kicker__num">05</span>
-              <span>Engineering Arsenal</span>
+              <span>Technical Stack</span>
             </p>
             <h2 className="band-title">
               The stack behind<br />the <em>shipping.</em>
             </h2>
           </div>
           <p className="band-note">
-            Chosen for leverage, not hype — spanning frontend interfaces, Python/Node backends, multimodal AI pipelines, upstream Wikimedia tooling, and cyber forensics.
+            Select a domain to inspect the exact frameworks, languages, AI tooling, and forensic pipelines used in production.
           </p>
         </div>
 
-        <div className="stack-layout">
+        <div className="stack-layout" style={{ marginBottom: 0 }}>
           <div className="stack-nav" role="tablist" aria-label="Skill domains">
             {stackGroups.map((group, idx) => (
               <button
@@ -57,7 +51,7 @@ export default function Stack() {
                 </p>
               </div>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent)', fontWeight: 600 }}>
-                {current.items.length} Capabilities
+                {current.items.length} Tools
               </span>
             </div>
 
@@ -72,8 +66,6 @@ export default function Stack() {
           </div>
         </div>
       </div>
-
-      <Marquee items={marqueeItems} speed={44} />
     </section>
   );
 }

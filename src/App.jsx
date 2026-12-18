@@ -39,7 +39,7 @@ const routeMeta = {
   '/hackathons': {
     title: 'Hackathons & Community Leadership — Rohit Pal',
     description:
-      'Hackathon podiums, SIH 2026, SRM BUILDS 7.0 finalist, Hacktoberfest Hack Day 3.0 co-organizer, and UIT Coding Club leadership by Rohit Pal.'
+      'Hackathon podiums, SPARK 2 SCALE 2026, SRM BUILDS 7.0 finalist, Hacktoberfest Hack Day 3.0 co-organizer, and UIT Coding Club leadership by Rohit Pal.'
   },
   '/certificates': {
     title: 'Certificates & Verified Credentials — Rohit Pal',

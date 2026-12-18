@@ -302,7 +302,7 @@
       "id": "shilpsetu",
       "title": "ShilpSetu — Voice-First AI Marketplace",
       "category": "python-ai",
-      "badge": "SIH 2026 · PS-26090",
+      "badge": "SPARK 2 SCALE · PS44",
       "isLive": false,
       "image": "assets/images/projects/shilpsetu-cover.webp",
       "techStack": [
@@ -312,7 +312,7 @@
         "Groq",
         "Offline-first"
       ],
-      "description": "A voice-first, offline-first marketplace helping India's 7M+ artisans sell online without typing, studio photography, or English listings. Built for Smart India Hackathon 2026 (PS-26090) and SPARK 2 SCALE 2026 (PS44).",
+      "description": "A voice-first, offline-first marketplace helping India's 7M+ artisans sell online without typing, studio photography, or English listings. Built for SPARK 2 SCALE 2026 (PS44).",
       "github": "https://github.com/rohitpal00015-prog/shilpsetu",
       "demo": null,
       "highlights": [
@@ -799,21 +799,21 @@
       "link": "https://lnkd.in/p/gWY6Fw_8"
     },
     {
-      "id": "shilpsetu-sih",
-      "title": "ShilpSetu — SIH 2026 & SPARK 2 SCALE 2026 Build",
+      "id": "shilpsetu-spark",
+      "title": "ShilpSetu — SPARK 2 SCALE 2026 Build",
       "category": "hackathon",
       "badge": "Team CyberEye",
       "location": "United Institute of Technology, Prayagraj",
       "date": "Nov 2026 — Present",
-      "summary": "Leading Team CyberEye on a voice-first, offline-first artisan marketplace for Smart India Hackathon 2026 (PS-26090) and SPARK 2 SCALE 2026 (PS44), built with Flutter, FastAPI, Gemini 2.5, and Groq.",
+      "summary": "Leading Team CyberEye on a voice-first, offline-first artisan marketplace for SPARK 2 SCALE 2026 (PS44), built with Flutter, FastAPI, Gemini 2.5, and Groq.",
       "bullets": [
         "Designed offline-first Flutter flows for artisans in low-connectivity regions.",
         "Built a FastAPI + Gemini 2.5 backend for catalogue writing, pricing, and multilingual voice.",
-        "Shipped the same architecture across two national problem statements (PS-26090 and PS44)."
+        "Shipped multilingual voice cataloging and offline sync workflows for SPARK 2 SCALE 2026 (PS44)."
       ],
       "tags": [
-        "SIH 2026",
         "SPARK 2 SCALE",
+        "Voice-First AI",
         "Flutter",
         "FastAPI",
         "Gemini 2.5",

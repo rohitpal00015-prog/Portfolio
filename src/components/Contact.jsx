@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import Marquee from './Marquee';
 import SiteFooter from './SiteFooter';
 import { asset, collaborationHub, profile, wikimediaLinks } from '../data';
 
@@ -19,11 +18,10 @@ function LocalTime() {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
         minute: '2-digit',
-        second: '2-digit',
         hour12: false
       }).format(new Date());
     setTime(format());
-    const timer = window.setInterval(() => setTime(format()), 1000);
+    const timer = window.setInterval(() => setTime(format()), 30000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -45,7 +43,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="band" style={{ paddingBottom: 0 }}>
-      <div className="container" style={{ paddingBottom: 'clamp(48px, 6vw, 76px)' }}>
+      <div className="container" style={{ paddingBottom: 'clamp(48px, 6vw, 72px)' }}>
         <div className="band-head">
           <div>
             <p className="spec-kicker">
@@ -57,7 +55,7 @@ export default function Contact() {
             </h2>
           </div>
           <p className="band-note">
-            Whether you are recruiting for full-stack / AI engineering, shipping a product MVP, or coordinating open-source &amp; campus initiatives.
+            Direct paths for engineering roles, product MVPs, open-source partnerships, and campus sessions.
           </p>
         </div>
 
@@ -95,7 +93,7 @@ export default function Contact() {
 
           <div className="contact-terminal__row">
             <p style={{ maxWidth: '52ch', color: 'var(--text-soft)', fontSize: '16px' }}>
-              Have a product, an AI system, an open-knowledge collaboration, or an engineering role in mind? My inbox is open — I respond within a day.
+              Have a product, AI system, open-knowledge collaboration, or role in mind? My inbox is open — I respond within a day.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <a className="btn btn--primary" href={`mailto:${profile.email}`}>
@@ -136,7 +134,7 @@ export default function Contact() {
           </div>
 
           <div style={{ paddingTop: '20px', borderTop: '1px solid var(--border)' }}>
-            <span className="contact-block__label">Wikimedia Ecosystem Receipts (Rohitpal08)</span>
+            <span className="contact-block__label">Wikimedia Ecosystem Links (Rohitpal08)</span>
             <div className="wiki-receipt-links">
               {wikimediaLinks.map((link) => (
                 <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
@@ -148,11 +146,6 @@ export default function Contact() {
         </div>
       </div>
 
-      <Marquee
-        items={['Open for full-stack roles', 'AI product collaborations', 'Wikimedia upstream', 'Freelance & MVP builds']}
-        reverse
-        speed={38}
-      />
       <SiteFooter />
     </section>
   );
