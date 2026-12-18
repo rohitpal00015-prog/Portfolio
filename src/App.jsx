@@ -1,11 +1,9 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Preloader from './components/Preloader';
 import RouteSkeleton from './components/RouteSkeleton';
-import Cursor from './components/Cursor';
 import Header from './components/Header';
+import CommandPalette from './components/CommandPalette';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { initSmoothScroll, scrollToTarget, getLenis } from './lib/scroll';
@@ -69,8 +67,40 @@ function upsertMeta(selector, createAttr, content) {
 export default function App() {
   const reduced = prefersReducedMotion();
   const location = useLocation();
-  const [started, setStarted] = useState(false);
-  const magneticCleanup = useRef(null);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('rp-theme') === 'obsidian' ? 'obsidian' : 'paper';
+    } catch {
+      return 'paper';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.backgroundColor = theme === 'obsidian' ? '#0c0d10' : '#f2efe9';
+    upsertMeta('meta[name="theme-color"]', ['name', 'theme-color'], theme === 'obsidian' ? '#0c0d10' : '#f2efe9');
+    try {
+      localStorage.setItem('rp-theme', theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'paper' ? 'obsidian' : 'paper'));
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     if (reduced) return undefined;
@@ -112,13 +142,12 @@ export default function App() {
 
   useLayoutEffect(() => {
     if (location.hash) {
-      if (!started) return undefined;
       const jump = () => {
         ScrollTrigger.refresh();
         scrollToTarget(location.hash, { immediate: true });
       };
-      const first = window.setTimeout(jump, 320);
-      const settle = window.setTimeout(jump, 900);
+      const first = window.setTimeout(jump, 120);
+      const settle = window.setTimeout(jump, 500);
       return () => {
         window.clearTimeout(first);
         window.clearTimeout(settle);
@@ -126,50 +155,23 @@ export default function App() {
     }
     getLenis()?.scrollTo(0, { immediate: true });
     window.scrollTo(0, 0);
-    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 220);
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 180);
     return () => window.clearTimeout(refresh);
-  }, [location.pathname, location.hash, started]);
-
-  useLayoutEffect(() => {
-    if (!started || reduced) return undefined;
-    const nodes = Array.from(document.querySelectorAll('[data-magnetic]'));
-    const handlers = nodes.map((node) => {
-      const xTo = gsap.quickTo(node, 'x', { duration: 0.5, ease: 'power3.out' });
-      const yTo = gsap.quickTo(node, 'y', { duration: 0.5, ease: 'power3.out' });
-      const move = (event) => {
-        const rect = node.getBoundingClientRect();
-        xTo((event.clientX - rect.left - rect.width / 2) * 0.22);
-        yTo((event.clientY - rect.top - rect.height / 2) * 0.28);
-      };
-      const leave = () => {
-        xTo(0);
-        yTo(0);
-      };
-      node.addEventListener('mousemove', move);
-      node.addEventListener('mouseleave', leave);
-      return () => {
-        node.removeEventListener('mousemove', move);
-        node.removeEventListener('mouseleave', leave);
-        gsap.set(node, { x: 0, y: 0 });
-      };
-    });
-    magneticCleanup.current = () => handlers.forEach((fn) => fn());
-    return () => {
-      magneticCleanup.current?.();
-      magneticCleanup.current = null;
-    };
-  }, [started, reduced, location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return (
     <>
-      <div className="grain" aria-hidden="true" />
-      <Cursor enabled={!reduced} />
-      <Preloader reduced={reduced} onDone={() => setStarted(true)} />
-      <Header started={started} />
+      <Header theme={theme} onToggleTheme={toggleTheme} onOpenCommand={() => setCmdOpen(true)} />
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
       <main id="main" className="route-view" key={location.pathname}>
         <Suspense fallback={<RouteSkeleton />}>
           <Routes>
-            <Route path="/" element={<Home started={started} reduced={reduced} />} />
+            <Route path="/" element={<Home reduced={reduced} />} />
             <Route path="/wikimedia" element={<WikimediaPage reduced={reduced} />} />
             <Route path="/fellowship" element={<FellowshipPage reduced={reduced} />} />
             <Route path="/hackathons" element={<HackathonsPage reduced={reduced} />} />

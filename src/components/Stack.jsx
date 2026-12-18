@@ -1,93 +1,79 @@
-import { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useState } from 'react';
+import { stackGroups } from '../data';
 import Marquee from './Marquee';
-import { stackColumns, securitySkills, skills } from '../data';
 
 const marqueeItems = [
-  'React', 'Next.js', 'TypeScript', 'Node.js', 'FastAPI', 'Flutter',
-  'PostgreSQL', 'Gemini 2.5', 'GSAP', 'Lenis', 'Vue.js', 'Supabase'
+  'React 19', 'Next.js', 'TypeScript', 'Node.js', 'FastAPI', 'Flutter',
+  'PostgreSQL', 'Gemini 2.5', 'Groq', 'GSAP', 'Lenis', 'Vue.js Codex', 'Pywikibot', 'Supabase'
 ];
 
-export default function Stack({ reduced }) {
-  const rootRef = useRef(null);
-
-  useLayoutEffect(() => {
-    if (reduced) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from('.stack__eyebrow, .stack__title, .stack__intro', {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.07,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: rootRef.current, start: 'top 72%' }
-      });
-      gsap.from('.stack-col', {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.stack__grid', start: 'top 82%' }
-      });
-      gsap.from('.stack-col__item', {
-        opacity: 0,
-        x: -12,
-        duration: 0.4,
-        stagger: 0.03,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '.stack__grid', start: 'top 78%' }
-      });
-    }, rootRef);
-    return () => ctx.revert();
-  }, [reduced]);
+export default function Stack() {
+  const [activeId, setActiveId] = useState(stackGroups[0].id);
+  const current = stackGroups.find((g) => g.id === activeId) || stackGroups[0];
 
   return (
-    <section id="stack" className="stack" ref={rootRef}>
-      <div className="container">
-        <header className="stack__head">
-          <p className="section-label stack__eyebrow"><span>05</span> Arsenal</p>
-          <h2 className="stack__title">
-            The stack behind<br /> the <em>shipping.</em>
-          </h2>
-          <p className="stack__intro">
-            Chosen for leverage, not hype. I reach for what gets a reliable product into real hands fastest.
+    <section id="stack" className="band" style={{ paddingBottom: 0 }}>
+      <div className="container" style={{ paddingBottom: 'clamp(48px, 6vw, 76px)' }}>
+        <div className="band-head">
+          <div>
+            <p className="spec-kicker">
+              <span className="spec-kicker__num">05</span>
+              <span>Engineering Arsenal</span>
+            </p>
+            <h2 className="band-title">
+              The stack behind<br />the <em>shipping.</em>
+            </h2>
+          </div>
+          <p className="band-note">
+            Chosen for leverage, not hype — spanning frontend interfaces, Python/Node backends, multimodal AI pipelines, upstream Wikimedia tooling, and cyber forensics.
           </p>
-        </header>
-
-        <div className="stack__grid">
-          {stackColumns.map((column, index) => (
-            <div className="stack-col" key={column.label}>
-              <div className="stack-col__head">
-                <span>0{index + 1}</span>
-                <h3>{column.label}</h3>
-              </div>
-              <ul>
-                {column.items.map((item, itemIndex) => (
-                  <li className="stack-col__item" key={item}>
-                    <span>{String(itemIndex + 1).padStart(2, '0')}</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
 
-        <div className="stack__aside">
-          <div className="stack__security">
-            <p className="stack__security-label">Also trained in</p>
-            <div className="stack__security-tags">
-              {securitySkills.slice(0, 6).map((item) => <span key={item}>{item}</span>)}
+        <div className="stack-layout">
+          <div className="stack-nav" role="tablist" aria-label="Skill domains">
+            {stackGroups.map((group, idx) => (
+              <button
+                key={group.id}
+                type="button"
+                role="tab"
+                aria-selected={activeId === group.id}
+                className={`stack-nav__btn ${activeId === group.id ? 'is-active' : ''}`}
+                onClick={() => setActiveId(group.id)}
+              >
+                <span>
+                  0{idx + 1} · {group.label}
+                </span>
+                <span>{group.items.length}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="stack-panel" role="tabpanel" aria-label={current.label}>
+            <div className="stack-panel__head">
+              <div>
+                <h3>{current.label}</h3>
+                <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginTop: '4px' }}>
+                  {current.subtitle}
+                </p>
+              </div>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent)', fontWeight: 600 }}>
+                {current.items.length} Capabilities
+              </span>
+            </div>
+
+            <div className="stack-panel__items">
+              {current.items.map((item, idx) => (
+                <span className="stack-chip" key={item}>
+                  <i>{String(idx + 1).padStart(2, '0')}</i>
+                  <span>{item}</span>
+                </span>
+              ))}
             </div>
           </div>
-          <p className="stack__languages">
-            <span>Languages</span> {skills.programmingLanguages.join(' · ')}
-          </p>
         </div>
       </div>
 
-      <Marquee className="stack__marquee" items={marqueeItems} speed={44} />
+      <Marquee items={marqueeItems} speed={44} />
     </section>
   );
 }

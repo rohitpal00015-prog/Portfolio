@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import DossierLayout, { DossierSection, DossierLink, StatStrip } from '../components/DossierLayout';
+import DossierLayout, { DossierSection, StatStrip } from '../components/DossierLayout';
 import { asset, education, experience, focusAreas, metrics, profile, skills } from '../data';
 
 const roles = experience.filter((entry) => entry.statusType !== 'education');
@@ -41,7 +41,7 @@ export default function ResumePage({ reduced }) {
       next={{ index: '01', title: 'Wikimedia open source', href: '/wikimedia', tone: 'green' }}
       reduced={reduced}
     >
-      <div className="container dossier-overview">
+      <div className="container">
         <StatStrip
           items={[
             { value: metrics.projectsCount, label: 'projects built' },
@@ -50,15 +50,15 @@ export default function ResumePage({ reduced }) {
             { value: '15', label: 'days · police fellowship' }
           ]}
         />
-        <div className="resume-actions" data-reveal-group>
-          <a className="btn btn--primary" href={asset(profile.resume)} target="_blank" rel="noreferrer" data-magnetic>
-            Download PDF résumé <span aria-hidden="true">↘</span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', paddingBottom: '28px' }}>
+          <a className="btn btn--primary" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+            Download PDF résumé ↘
           </a>
           <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
           <a className="btn btn--ghost" href={profile.socials.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
+            LinkedIn ↗
           </a>
         </div>
       </div>
@@ -70,27 +70,29 @@ export default function ResumePage({ reduced }) {
         title={<>Where the work<br />actually <em>shipped.</em></>}
         intro="Internships, fellowships and volunteer leadership — newest first."
       >
-        <div className="cv-list" data-reveal-group>
+        <div className="ledger-list" data-reveal-group>
           {roles.map((role) => (
-            <article className="cv-role" key={role.id}>
-              <div className="cv-role__head">
-                <div>
-                  <p className="cv-role__period">{role.period}</p>
-                  <h3>{role.role}</h3>
-                  <p className="cv-role__org">{role.company} · {role.location}</p>
-                </div>
-                <span className={`cv-role__status cv-role__status--${role.statusType}`}>{role.status}</span>
+            <article className="ledger-row" key={role.id}>
+              <div className="ledger-row__date">
+                <span>{role.period}</span>
+                <span className="ledger-row__badge">{role.status}</span>
               </div>
-              <p className="cv-role__desc">{role.description}</p>
-              <ul className="cv-role__chips">
-                {role.techChips.map((chip) => <li key={chip}>{chip}</li>)}
-              </ul>
+              <div className="ledger-row__main">
+                <h3>{role.role}</h3>
+                <p className="ledger-row__org">{role.company} · {role.location}</p>
+                <p className="ledger-row__desc">{role.description}</p>
+                <div className="ledger-row__tags">
+                  {role.techChips.map((chip) => <span key={chip}>{chip}</span>)}
+                </div>
+              </div>
             </article>
           ))}
         </div>
-        <p className="dossier-footnote">
-          Deep dives: <Link to="/wikimedia">Wikimedia</Link>, <Link to="/fellowship">UP Police fellowship</Link>,{' '}
-          <Link to="/hackathons">hackathons & leadership</Link>.
+        <p style={{ marginTop: '16px', fontSize: '14px', color: 'var(--text-muted)' }}>
+          Deep dives:{' '}
+          <Link to="/wikimedia" style={{ textDecoration: 'underline' }}>Wikimedia</Link>,{' '}
+          <Link to="/fellowship" style={{ textDecoration: 'underline' }}>UP Police fellowship</Link>,{' '}
+          <Link to="/hackathons" style={{ textDecoration: 'underline' }}>hackathons &amp; leadership</Link>.
         </p>
       </DossierSection>
 
@@ -100,17 +102,13 @@ export default function ResumePage({ reduced }) {
         kicker="Education"
         title={<>The academic<br /><em>base.</em></>}
       >
-        <article className="edu-card" data-reveal>
-          <div>
-            <p className="edu-card__period">{education.period}</p>
-            <h3>{education.degree} — {education.field}</h3>
-            <p className="edu-card__org">{education.institution}</p>
-            <p className="edu-card__loc">{education.location}</p>
+        <article className="edu-mini" data-reveal>
+          <span className="edu-mini__tag">{education.period} · {education.status}</span>
+          <h3>{education.degree} — {education.field}</h3>
+          <p>{education.institution} · {education.location}</p>
+          <div className="edu-mini__chips">
+            {education.focusAreas.map((item) => <span key={item}>{item}</span>)}
           </div>
-          <span className="edu-card__status">{education.status}</span>
-          <ul className="edu-card__focus">
-            {education.focusAreas.map((item) => <li key={item}>{item}</li>)}
-          </ul>
         </article>
       </DossierSection>
 
@@ -121,13 +119,17 @@ export default function ResumePage({ reduced }) {
         title={<>The toolkit,<br />in <em>plain sight.</em></>}
         intro="Chosen for leverage, not hype — what I actually reach for when a product has to ship."
       >
-        <div className="skills-board" data-reveal-group>
+        <div className="dossier-cards-grid" data-reveal-group>
           {skillGroups.map((group) => (
-            <article className="skills-set" key={group.label}>
+            <article className="dossier-card" key={group.label}>
               <h3>{group.label}</h3>
-              <ul>
-                {group.items.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {group.items.map((item) => (
+                  <span key={item} style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border)', background: 'var(--bg)' }}>
+                    {item}
+                  </span>
+                ))}
+              </div>
             </article>
           ))}
         </div>
@@ -139,41 +141,48 @@ export default function ResumePage({ reduced }) {
         kicker="Honours & focus"
         title={<>Selected <em>signals.</em></>}
       >
-        <div className="honors" data-reveal-group>
-          <div className="honor">
-            <span>Samsung</span>
+        <div className="dossier-cards-grid" data-reveal-group>
+          <div className="dossier-card">
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--tone-blue)' }}>Samsung</span>
             <h3>Samsung Innovation Campus — ISWDP Cohort 9</h3>
             <p>Selected for the Samsung Fellowship software development programme.</p>
           </div>
-          <div className="honor">
-            <span>Google GSA</span>
+          <div className="dossier-card">
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--tone-amber)' }}>Google GSA</span>
             <h3>Google Student Ambassador</h3>
             <p>Pitch-night recognition and active participation in student developer initiatives.</p>
           </div>
-          <div className="honor">
-            <span>SIH</span>
+          <div className="dossier-card">
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent)' }}>SIH</span>
             <h3>Smart India Hackathon core organizer</h3>
             <p>Hackathon operations and technical setup for 600+ participants.</p>
           </div>
-          <div className="honor">
-            <span>Wikimedia</span>
+          <div className="dossier-card">
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--tone-green)' }}>Wikimedia</span>
             <h3>47+ Merged Patches &amp; WikiClub Tech</h3>
             <p>47+ merged upstream Gerrit patches across 41 repos, 53+ Hindi Wikipedia edits, and Co-Organizer of Hacktoberfest Hack Day 3.0.</p>
           </div>
         </div>
-        <ul className="focus-tags" data-reveal-group>
+
+        <div className="focus-ledger" style={{ marginTop: '20px' }} data-reveal-group>
           {focusAreas.map((area) => (
-            <li key={area.id}>
-              <strong>{area.title}</strong>
-              <span>{area.description}</span>
-              <ul>{area.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-            </li>
+            <div className="focus-item" key={area.id}>
+              <span className="focus-item__num">{area.id}</span>
+              <div>
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+              </div>
+              <div className="focus-item__tags">
+                {area.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+            </div>
           ))}
-        </ul>
-        <div className="resume-close">
-          <p>Need the formal document, references or a portfolio walkthrough?</p>
+        </div>
+
+        <div style={{ marginTop: '24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px', padding: '20px', border: '1px solid var(--border-strong)', borderRadius: 'var(--radius)', background: 'var(--bg-elevated)' }}>
+          <p style={{ fontWeight: 500 }}>Need the formal document, references or a portfolio walkthrough?</p>
           <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-            Email Rohit <span aria-hidden="true">↗</span>
+            Email Rohit ↗
           </a>
         </div>
       </DossierSection>

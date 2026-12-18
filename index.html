@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 
 <head>
     <meta charset="UTF-8">
@@ -12,8 +12,8 @@
     <meta name="author" content="Rohit Pal" />
     <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="CuhIDxUVgMGmIcU-9k_wV1rZdTQVaz27_6-dQ8oza6Q" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#08090b" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2efe9" />
     <link rel="canonical" href="https://rohitpal.vercel.app/" />
 
     <!-- Favicons -->
@@ -133,46 +133,62 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="preload" as="image" href="/assets/images/profile/rohit.webp" type="image/webp" fetchpriority="high">
 
     <script>
         (function () {
             try {
+                var savedTheme = localStorage.getItem('rp-theme');
+                var theme = savedTheme === 'obsidian' ? 'obsidian' : 'paper';
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.backgroundColor = theme === 'obsidian' ? '#0c0d10' : '#f2efe9';
+                var metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) metaTheme.setAttribute('content', theme === 'obsidian' ? '#0c0d10' : '#f2efe9');
                 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 document.documentElement.classList.add(reduce ? 'reduced-motion' : 'has-motion');
-                document.documentElement.style.backgroundColor = '#08090b';
             } catch (e) { }
         })();
     </script>
     <style>
         .init-skel {
             min-height: 100vh;
-            background: #08090b;
-            color: #f2ede3;
+            background: #f2efe9;
+            color: #121316;
             padding: 24px 32px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            gap: 36px;
             max-width: 1440px;
             margin: 0 auto;
+        }
+        html[data-theme="obsidian"] .init-skel {
+            background: #0c0d10;
+            color: #f1efea;
         }
         .init-skel__header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             height: 52px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(18, 19, 22, 0.12);
             padding-bottom: 12px;
         }
+        html[data-theme="obsidian"] .init-skel__header {
+            border-bottom-color: rgba(241, 239, 234, 0.12);
+        }
         .init-skel__shimmer {
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.075) 50%, rgba(255, 255, 255, 0.025) 100%);
+            background: linear-gradient(90deg, rgba(18, 19, 22, 0.05) 0%, rgba(18, 19, 22, 0.11) 50%, rgba(18, 19, 22, 0.05) 100%);
             background-size: 200% 100%;
-            animation: initShimmer 1.8s infinite ease-in-out;
-            border-radius: 4px;
+            animation: initShimmer 1.6s infinite ease-in-out;
+            border-radius: 6px;
+        }
+        html[data-theme="obsidian"] .init-skel__shimmer {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.03) 100%);
+            background-size: 200% 100%;
         }
         @keyframes initShimmer {
             0% { background-position: 200% 0; }
@@ -182,7 +198,7 @@
             display: grid;
             grid-template-columns: 1.25fr 0.75fr;
             gap: 48px;
-            align-items: center;
+            align-items: start;
             margin-top: 20px;
         }
         @media (max-width: 900px) {
@@ -196,33 +212,27 @@
     <div id="root">
         <div class="init-skel" aria-hidden="true">
             <header class="init-skel__header">
-                <div class="init-skel__shimmer" style="width: 130px; height: 26px; border-radius: 999px;"></div>
-                <div style="display: flex; gap: 12px;">
-                    <div class="init-skel__shimmer" style="width: 60px; height: 24px; border-radius: 999px;"></div>
-                    <div class="init-skel__shimmer" style="width: 60px; height: 24px; border-radius: 999px;"></div>
-                    <div class="init-skel__shimmer" style="width: 60px; height: 24px; border-radius: 999px;"></div>
+                <div class="init-skel__shimmer" style="width: 140px; height: 28px;"></div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="init-skel__shimmer" style="width: 70px; height: 24px;"></div>
+                    <div class="init-skel__shimmer" style="width: 70px; height: 24px;"></div>
+                    <div class="init-skel__shimmer" style="width: 70px; height: 24px;"></div>
                 </div>
             </header>
             <div class="init-skel__hero">
-                <div style="display: flex; flex-direction: column; gap: 20px;">
-                    <div class="init-skel__shimmer" style="width: 180px; height: 20px; border-radius: 999px;"></div>
-                    <div class="init-skel__shimmer" style="width: 90%; height: 54px; border-radius: 8px;"></div>
-                    <div class="init-skel__shimmer" style="width: 72%; height: 54px; border-radius: 8px;"></div>
-                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
-                        <div class="init-skel__shimmer" style="width: 95%; height: 16px;"></div>
-                        <div class="init-skel__shimmer" style="width: 80%; height: 16px;"></div>
-                    </div>
-                    <div style="display: flex; gap: 16px; margin-top: 14px;">
-                        <div class="init-skel__shimmer" style="width: 160px; height: 44px; border-radius: 999px;"></div>
-                        <div class="init-skel__shimmer" style="width: 140px; height: 44px; border-radius: 999px;"></div>
-                    </div>
+                <div style="display: flex; flex-direction: column; gap: 18px;">
+                    <div class="init-skel__shimmer" style="width: 220px; height: 22px;"></div>
+                    <div class="init-skel__shimmer" style="width: 88%; height: 64px;"></div>
+                    <div class="init-skel__shimmer" style="width: 70%; height: 64px;"></div>
+                    <div class="init-skel__shimmer" style="width: 92%; height: 18px;"></div>
+                    <div class="init-skel__shimmer" style="width: 78%; height: 18px;"></div>
                 </div>
-                <div class="init-skel__portrait init-skel__shimmer" style="width: 100%; aspect-ratio: 4/5; max-width: 400px; border-radius: 16px; justify-self: center;"></div>
+                <div class="init-skel__portrait init-skel__shimmer" style="width: 100%; aspect-ratio: 4/4.6; max-width: 400px;"></div>
             </div>
         </div>
     </div>
     <noscript>
-        <main style="max-width:760px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;color:#eee;background:#08090b">
+        <main style="max-width:760px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;color:#121316;background:#f2efe9">
             <h1>Rohit Pal — Full-Stack Developer, AI Builder &amp; Wikimedia Open Source Contributor</h1>
             <p>Full-Stack Developer based in Prayagraj, India. Building ShilpSetu (voice-first AI artisan marketplace),
                 Prayagraj Rooms, DevFest Prayagraj '26, and production React/Next.js &amp; Python/FastAPI web
@@ -230,13 +240,13 @@
                 repositories (MediaWiki Core, Parsoid, Codex, Pywikibot, extensions, and skins), contributed 53+ Hindi
                 Wikipedia edits (22 new articles), created Wikidata items, uploaded CC0 media on Commons, and
                 co-organized Hacktoberfest Hack Day 3.0.</p>
-            <p>Email: <a style="color:#ffb800" href="mailto:rohitpal00015@gmail.com">rohitpal00015@gmail.com</a> ·
-                GitHub: <a style="color:#ffb800" href="https://github.com/rohitpal00015-prog">rohitpal00015-prog</a> ·
-                <a style="color:#ffb800" href="https://meta.wikimedia.org/wiki/User:Rohitpal08">Meta-Wiki</a> ·
-                <a style="color:#ffb800" href="https://gerrit-it.toolforge.org/#/user/rohitpal08">Gerrit-It Report</a> ·
-                <a style="color:#ffb800" href="/resume">Résumé</a> ·
-                <a style="color:#ffb800" href="/wikimedia">Wikimedia</a> ·
-                <a style="color:#ffb800" href="/fellowship">UP Police fellowship</a></p>
+            <p>Email: <a style="color:#d9381e" href="mailto:rohitpal00015@gmail.com">rohitpal00015@gmail.com</a> ·
+                GitHub: <a style="color:#d9381e" href="https://github.com/rohitpal00015-prog">rohitpal00015-prog</a> ·
+                <a style="color:#d9381e" href="https://meta.wikimedia.org/wiki/User:Rohitpal08">Meta-Wiki</a> ·
+                <a style="color:#d9381e" href="https://gerrit-it.toolforge.org/#/user/rohitpal08">Gerrit-It Report</a> ·
+                <a style="color:#d9381e" href="/resume">Résumé</a> ·
+                <a style="color:#d9381e" href="/wikimedia">Wikimedia</a> ·
+                <a style="color:#d9381e" href="/fellowship">UP Police fellowship</a></p>
         </main>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>

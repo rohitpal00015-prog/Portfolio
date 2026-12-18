@@ -65,7 +65,7 @@ export default function HackathonsPage({ reduced }) {
       next={{ index: '04', title: 'Certificates & proof', href: '/certificates', tone: 'amber' }}
       reduced={reduced}
     >
-      <div className="container dossier-overview">
+      <div className="container">
         <StatStrip
           items={[
             { value: '500+', label: 'participants in Code Aarambh' },
@@ -83,37 +83,32 @@ export default function HackathonsPage({ reduced }) {
         title={<>Flagship campus events<br />built with <em>the team.</em></>}
         intro="As an Executive Council member and Core Organizer at UIT Coding Club (UCC), I collaborated with faculty leadership and student leads to organize major competitive programming, DSA sprints, and campus coding tournaments."
       >
-        <div className="ucc-grid" data-reveal-group>
+        <div className="dossier-cards-grid" data-reveal-group>
           {uccEvents.map((event, index) => (
-            <article className="ucc-card" key={event.id}>
-              <div className="ucc-card__media">
-                <img src={asset(event.image)} alt={event.title} loading="lazy" decoding="async" />
-                <span className="ucc-card__badge">{event.badge}</span>
-                <span className="ucc-card__index">0{index + 1}</span>
-              </div>
-              <div className="ucc-card__body">
-                <div className="ucc-card__meta">
-                  <span className="ucc-card__cohort">{event.cohort}</span>
-                  <span className="ucc-card__date">{event.date}</span>
+            <article className="dossier-card" key={event.id} style={{ padding: 0, overflow: 'hidden' }}>
+              <img
+                src={asset(event.image)}
+                alt={event.title}
+                loading="lazy"
+                decoding="async"
+                style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }}
+              />
+              <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '10px', flex: 1 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--tone-blue)' }}>
+                  <span>0{index + 1} · {event.badge}</span>
+                  <span>{event.date}</span>
                 </div>
                 <h3>{event.title}</h3>
-                <p className="ucc-card__subtitle">{event.subtitle}</p>
-                <p className="ucc-card__summary">{event.summary}</p>
-                <ul className="ucc-card__highlights">
-                  {event.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>{event.cohort} · {event.subtitle}</p>
+                <p>{event.summary}</p>
+                <ul className="work-spotlight__highlights">
+                  {event.highlights.map((h, i) => <li key={i}>{h}</li>)}
                 </ul>
-                <div className="ucc-card__foot">
-                  <ul className="ucc-card__tags">
-                    {event.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                  {event.link && (
-                    <DossierLink href={event.link}>
-                      View on LinkedIn <span aria-hidden="true">↗</span>
-                    </DossierLink>
-                  )}
-                </div>
+                {event.link && (
+                  <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+                    <DossierLink href={event.link}>View on LinkedIn ↗</DossierLink>
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -127,7 +122,7 @@ export default function HackathonsPage({ reduced }) {
         title={<>Every milestone,<br />no <em>filter.</em></>}
         intro="Filter by the kind of room. Each entry links to the actual build, post or certificate where one exists."
       >
-        <div className="ledger__filters" role="group" aria-label="Filter milestones">
+        <div className="filter-pills" role="group" aria-label="Filter milestones" style={{ marginBottom: '20px' }}>
           {filters.map((item) => {
             const count = item.id === 'all'
               ? milestones.length
@@ -136,40 +131,39 @@ export default function HackathonsPage({ reduced }) {
               <button
                 type="button"
                 key={item.id}
-                className={`ledger__filter ${filter === item.id ? 'is-active' : ''}`}
+                className={`filter-pill ${filter === item.id ? 'is-active' : ''}`}
                 aria-pressed={filter === item.id}
                 onClick={() => setFilter(item.id)}
               >
-                {item.label} <span>{String(count).padStart(2, '0')}</span>
+                <span>{item.label}</span>
+                <span>({String(count).padStart(2, '0')})</span>
               </button>
             );
           })}
         </div>
 
-        <div className="ledger" key={filter} data-reveal-group>
-          {visible.map((item, index) => (
-            <article className="ledger__item" key={item.id}>
-              <div className="ledger__rail">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <i />
+        <div className="ledger-list" key={filter}>
+          {visible.map((item) => (
+            <article className="ledger-row" key={item.id}>
+              <div className="ledger-row__date">
+                <span>{item.date}</span>
+                <span className="ledger-row__badge">{item.badge}</span>
               </div>
-              <div className="ledger__body">
-                <p className="ledger__meta">
-                  <span>{normalize(item.category) === 'hackathons' ? 'Hackathon' : normalize(item.category) === 'leadership' ? 'Leadership' : 'Open source'}</span>
-                  <span>{item.date}</span>
-                </p>
+              <div className="ledger-row__main">
                 <h3>{item.title}</h3>
-                <p className="ledger__place">{item.badge} · {item.location}</p>
-                <p className="ledger__summary">{item.summary}</p>
+                <p className="ledger-row__org">{item.location}</p>
+                <p className="ledger-row__desc">{item.summary}</p>
                 {item.bullets && (
-                  <ul className="ledger__bullets">
+                  <ul className="work-spotlight__highlights" style={{ marginBottom: '10px' }}>
                     {item.bullets.slice(0, 2).map((bullet) => <li key={bullet}>{bullet}</li>)}
                   </ul>
                 )}
-                <ul className="ledger__tags">
-                  {item.tags.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-                {item.link && <DossierLink href={item.link}>Open record <span aria-hidden="true">↗</span></DossierLink>}
+                <div className="ledger-row__tags">
+                  {item.tags.slice(0, 5).map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+              </div>
+              <div>
+                {item.link && <DossierLink href={item.link}>Open record ↗</DossierLink>}
               </div>
             </article>
           ))}
@@ -183,23 +177,26 @@ export default function HackathonsPage({ reduced }) {
         title={<>Proof it actually<br />happened.</>}
         intro="Frames from UIT Coding Club (UCC) flagship events, Hacktoberfest Hack Day, and Smart India Hackathon at United Institute of Technology."
       >
-        <div className="floor" data-reveal-group>
+        <div className="photo-grid" data-reveal-group>
           {gallery.map((item, index) => (
             <button
               type="button"
-              className={`floor__shot floor__shot--${index}`}
+              className="photo-tile"
               key={item.src}
               onClick={() => setShot(index)}
             >
               <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-              <span>{item.title}</span>
+              <div className="photo-tile__meta">
+                <h3>{item.title}</h3>
+                <p>{item.meta}</p>
+              </div>
             </button>
           ))}
         </div>
-        <p className="dossier-footnote">
+        <p style={{ marginTop: '20px', fontSize: '14px', color: 'var(--text-muted)' }}>
           More context on the{' '}
-          <DossierLink href={profile.socials.github}>GitHub profile</DossierLink> and{' '}
-          <DossierLink href={profile.socials.linkedin}>LinkedIn build log</DossierLink>.
+          <a href={profile.socials.github} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>GitHub profile</a> and{' '}
+          <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>LinkedIn build log</a>.
         </p>
       </DossierSection>
 

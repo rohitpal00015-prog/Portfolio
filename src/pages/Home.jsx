@@ -7,17 +7,17 @@ import Stack from '../components/Stack';
 import Credentials from '../components/Credentials';
 import Contact from '../components/Contact';
 
-export default function Home({ started, reduced }) {
+export default function Home({ reduced }) {
   return (
     <>
-      <Hero started={started} reduced={reduced} />
+      <Hero reduced={reduced} />
       <About reduced={reduced} />
-      <Work reduced={reduced} />
-      <Dossiers reduced={reduced} />
-      <Timeline reduced={reduced} />
-      <Stack reduced={reduced} />
-      <Credentials reduced={reduced} />
-      <Contact reduced={reduced} />
+      <Work />
+      <Dossiers />
+      <Timeline />
+      <Stack />
+      <Credentials />
+      <Contact />
     </>
   );
 }

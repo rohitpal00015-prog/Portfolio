@@ -54,7 +54,7 @@ export const navLinks = [
   { id: 'about', label: 'About', index: '01' },
   { id: 'work', label: 'Work', index: '02' },
   { id: 'dossiers', label: 'Dossiers', index: '03' },
-  { id: 'timeline', label: 'Milestones', index: '04' },
+  { id: 'timeline', label: 'Ledger', index: '04' },
   { id: 'stack', label: 'Stack', index: '05' },
   { id: 'credentials', label: 'Proof', index: '06' }
 ];
@@ -153,33 +153,6 @@ export const belief = {
     'Code in the open, built for everyone. Upstream contribution is about maintaining software that millions rely on daily for free knowledge.',
   caption: 'Wikimedia & Open Source Principles'
 };
-
-export const wikimediaPillars = [
-  {
-    id: 'a11y',
-    kicker: 'Code',
-    title: 'Accessible by default',
-    description:
-      'I write and review patches across MediaWiki, Parsoid, Pywikibot, Codex and 6 community skins with one goal: making Wikimedia infrastructure faster, PHP-8 reliable, and accessible for editors and readers worldwide.',
-    tags: ['MediaWiki', 'Pywikibot', 'Codex']
-  },
-  {
-    id: 'commons',
-    kicker: 'Culture',
-    title: 'Keeping memory public',
-    description:
-      "On Wikimedia Commons I share CC0 photography from Prayagraj's Magh Mela heritage series, while authoring 53+ Hindi Wikipedia edits (22 new articles) and creating Wikidata entries like Q142366253.",
-    tags: ['Hindi Wikipedia', 'Wikidata', 'Commons']
-  },
-  {
-    id: 'community',
-    kicker: 'Community',
-    title: 'Opening the door wider',
-    description:
-      'I co-organized Hacktoberfest Hack Day 3.0 (150+ participants), maintain Meta-Wiki tool docs, and mentor emerging developers and first-time contributors to land their first reviewed and merged patch.',
-    tags: ['Meta-Wiki', 'Hack Day 3.0', 'Mentorship']
-  }
-];
 
 export const wikimediaLinks = [
   { label: 'Gerrit-It Analytics (47+ Merged)', href: 'https://gerrit-it.toolforge.org/#/user/rohitpal08' },
@@ -372,19 +345,35 @@ export const timeline = [
   }
 ];
 
-export const stackColumns = [
+export const stackGroups = [
   {
+    id: 'fullstack',
     label: 'Frontend & Product',
-    items: skills.fullStackWeb.slice(0, 11)
+    subtitle: 'UI architecture, reactive web apps & mobile interfaces',
+    items: skills.fullStackWeb
   },
   {
+    id: 'backend',
     label: 'Backend & Data',
-    items: skills.backendAndDatabases.slice(0, 9)
+    subtitle: 'APIs, auth flows, relational & document persistence',
+    items: skills.backendAndDatabases
   },
   {
-    label: 'AI, Tools & Craft',
-    items: skills.aiAndWebTools.slice(0, 10)
+    id: 'ai',
+    label: 'AI, Tooling & Review',
+    subtitle: 'Multimodal inference, Gerrit review & deployment pipelines',
+    items: skills.aiAndWebTools
+  },
+  {
+    id: 'languages',
+    label: 'Programming Languages',
+    subtitle: 'Core production & systems languages',
+    items: skills.programmingLanguages
+  },
+  {
+    id: 'security',
+    label: 'Security & Forensics',
+    subtitle: 'APCSIP-2026 UP Police Cyber Crime Cell training',
+    items: skills.cybersecurityExposure || []
   }
 ];
-
-export const securitySkills = skills.cybersecurityExposure || [];

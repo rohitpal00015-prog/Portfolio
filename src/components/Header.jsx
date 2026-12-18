@@ -5,7 +5,31 @@ import { lockScroll, scrollToTarget, unlockScroll } from '../lib/scroll';
 
 const sections = ['home', 'about', 'work', 'dossiers', 'timeline', 'stack', 'credentials', 'contact'];
 
-export default function Header({ started }) {
+function HeaderClock() {
+  const [time, setTime] = useState('');
+
+  useEffect(() => {
+    const fmt = () =>
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date());
+    setTime(fmt());
+    const id = window.setInterval(() => setTime(fmt()), 15000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span className="header-clock" title="Prayagraj Local Time (IST)">
+      <span className="pulse-dot" />
+      <span>IN · {time}</span>
+    </span>
+  );
+}
+
+export default function Header({ theme, onToggleTheme, onOpenCommand }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const [open, setOpen] = useState(false);
@@ -32,7 +56,7 @@ export default function Header({ started }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isHome) {
@@ -46,7 +70,7 @@ export default function Header({ started }) {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-38% 0px -54% 0px', threshold: 0 }
     );
     sections.forEach((id) => {
       const el = document.getElementById(id);
@@ -66,111 +90,118 @@ export default function Header({ started }) {
     }
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
   useEffect(() => () => {
     if (lockedRef.current) unlockScroll();
   }, []);
 
   const go = (event, id) => {
+    setOpen(false);
     if (!isHome) return;
     event.preventDefault();
-    setOpen(false);
     window.setTimeout(() => scrollToTarget(id === 'home' ? '#home' : `#${id}`), open ? 120 : 0);
   };
 
   return (
     <>
-      <header className={`site-header ${started ? 'is-ready' : ''} ${open ? 'is-open' : ''}`}>
-        <Link className="brand" to="/" onClick={(event) => go(event, 'home')} aria-label="Rohit Pal — home">
-          <span className="brand__mark">RP<span>®</span></span>
-          <span className="brand__name">
-            Rohit Pal
-            <small>Software developer</small>
-          </span>
-        </Link>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link className="brand" to="/" onClick={(event) => go(event, 'home')} aria-label="Rohit Pal — home">
+            <span className="brand__monogram">RP</span>
+            <span className="brand__meta">
+              <span className="brand__name">{profile.name}</span>
+              <span className="brand__role">Full-Stack · AI · Wikimedia</span>
+            </span>
+          </Link>
 
-        <nav className="site-nav" aria-label="Primary">
-          {navLinks.map((link) => (
+          <nav className="site-nav" aria-label="Primary">
+            {navLinks.map((link) => (
+              <Link
+                key={link.id}
+                to={isHome ? `#${link.id}` : `/#${link.id}`}
+                className={`site-nav__link ${active === link.id ? 'is-active' : ''}`}
+                onClick={(event) => go(event, link.id)}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="header-controls">
+            <HeaderClock />
+            <button
+              type="button"
+              className="cmd-trigger"
+              onClick={onOpenCommand}
+              aria-label="Open quick command palette"
+            >
+              <span className="cmd-trigger__label">Search</span>
+              <kbd>⌘K</kbd>
+            </button>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'paper' ? 'Obsidian dark' : 'Paper light'} mode`}
+              title="Toggle surface theme"
+            >
+              <span className="theme-toggle__icon" aria-hidden="true">{theme === 'paper' ? '◐' : '☀'}</span>
+              <span className="theme-toggle__label">{theme === 'paper' ? 'Obsidian' : 'Paper'}</span>
+            </button>
+            <a className="btn btn--sm btn--primary header-cta" href={`mailto:${profile.email}`}>
+              Let's talk ↗
+            </a>
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? 'Close' : 'Menu'}
+            </button>
+          </div>
+        </div>
+        <div className="scroll-progress" aria-hidden="true"><span ref={barRef} /></div>
+      </header>
+
+      <div id="mobile-menu" className={`mobile-drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+        <nav className="mobile-drawer__nav" aria-label="Mobile">
+          {[...navLinks, { id: 'contact', label: 'Contact', index: '07' }].map((link) => (
             <Link
               key={link.id}
               to={isHome ? `#${link.id}` : `/#${link.id}`}
-              className={active === link.id ? 'is-active' : ''}
+              className="mobile-drawer__link"
               onClick={(event) => go(event, link.id)}
+              tabIndex={open ? 0 : -1}
             >
-              <span className="site-nav__dot" />
-              {link.label}
+              <div>
+                <span>{link.index}</span>
+                {link.label}
+              </div>
+              <span aria-hidden="true">↗</span>
             </Link>
           ))}
         </nav>
 
-        <div className="header-actions">
-          <span className="availability"><i /> Open to work</span>
-          <a className="glow-btn glow-btn--mini" href="mailto:rohitpal00015@gmail.com" data-magnetic>
-            <span className="glow-btn__surface">
-              Let's talk <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-          <button
-            type="button"
-            className={`menu-toggle ${open ? 'is-open' : ''}`}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="menu-toggle__label">{open ? 'Close' : 'Menu'}</span>
-            <span className="menu-toggle__bars" aria-hidden="true"><i /><i /></span>
-          </button>
-        </div>
-
-        <div className="scroll-progress" aria-hidden="true"><span ref={barRef} /></div>
-      </header>
-
-      <div id="mobile-menu" className={`menu-overlay ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <div className="menu-overlay__inner">
-          <nav className="menu-nav" aria-label="Mobile">
-            {[...navLinks, { id: 'contact', label: 'Contact' }].map((link, index) => (
-              <Link
-                key={link.id}
-                to={isHome ? `#${link.id}` : `/#${link.id}`}
-                className="menu-link"
-                onClick={(event) => {
-                  setOpen(false);
-                  go(event, link.id);
-                }}
-                tabIndex={open ? 0 : -1}
-              >
-                <span className="menu-link__index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="menu-link__label">{link.label}</span>
-                <span className="menu-link__arrow" aria-hidden="true">↗</span>
-              </Link>
-            ))}
-          </nav>
-          <div className="menu-meta">
-            <div>
-              <p className="menu-meta__label">Reach out</p>
-              <a href="mailto:rohitpal00015@gmail.com" tabIndex={open ? 0 : -1}>{profile.email}</a>
-            </div>
-            <div>
-              <p className="menu-meta__label">Elsewhere</p>
-              <div className="menu-socials">
-                <a href={profile.socials.github} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>GitHub</a>
-                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>LinkedIn</a>
-                <a href={profile.socials.twitter} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>X</a>
-              </div>
-            </div>
-            <Link className="menu-resume" to="/resume" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
-              Résumé <span aria-hidden="true">↗</span>
+        <div className="mobile-drawer__foot">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            <Link className="btn btn--primary" to="/resume" onClick={() => setOpen(false)}>
+              Résumé ↗
+            </Link>
+            <Link className="btn btn--ghost" to="/wikimedia" onClick={() => setOpen(false)}>
+              Wikimedia
+            </Link>
+            <Link className="btn btn--ghost" to="/fellowship" onClick={() => setOpen(false)}>
+              UP Police
+            </Link>
+            <Link className="btn btn--ghost" to="/hackathons" onClick={() => setOpen(false)}>
+              Hackathons
             </Link>
           </div>
-          <p className="menu-foot">Prayagraj, India · {new Date().getFullYear()} — designed &amp; built by Rohit Pal</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)' }}>
+            {profile.email} · {profile.location}
+          </p>
         </div>
       </div>
     </>

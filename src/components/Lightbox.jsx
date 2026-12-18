@@ -19,11 +19,11 @@ export default function Lightbox({ items, index, onClose, onChange, label = 'Ima
     closingRef.current = false;
     const overlay = overlayRef.current;
     if (overlay) {
-      gsap.fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'power2.out' });
       gsap.fromTo(
         overlay.querySelector('.lightbox__figure'),
-        { y: 24, scale: 0.97, opacity: 0 },
-        { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' }
+        { y: 18, scale: 0.98, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.38, ease: 'power3.out' }
       );
     }
     const timer = window.setTimeout(() => closeRef.current?.focus(), 60);
@@ -41,19 +41,6 @@ export default function Lightbox({ items, index, onClose, onChange, label = 'Ima
         event.preventDefault();
         onChange((indexRef.current - 1 + items.length) % items.length);
       }
-      if (event.key === 'Tab') {
-        const focusables = overlay.querySelectorAll('button');
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
     };
 
     document.addEventListener('keydown', onKey);
@@ -65,12 +52,6 @@ export default function Lightbox({ items, index, onClose, onChange, label = 'Ima
     };
   }, [index === null]);
 
-  useEffect(() => {
-    const img = overlayRef.current?.querySelector('.lightbox__img');
-    if (!img) return;
-    gsap.fromTo(img, { autoAlpha: 0, scale: 0.99 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'power2.out' });
-  }, [index]);
-
   const close = () => {
     if (closingRef.current) return;
     closingRef.current = true;
@@ -81,7 +62,7 @@ export default function Lightbox({ items, index, onClose, onChange, label = 'Ima
     }
     gsap.to(overlay, {
       autoAlpha: 0,
-      duration: 0.25,
+      duration: 0.2,
       ease: 'power2.in',
       onComplete: onClose
     });

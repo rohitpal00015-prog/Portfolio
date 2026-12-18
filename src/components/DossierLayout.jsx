@@ -4,17 +4,19 @@ import SiteFooter from './SiteFooter';
 import usePageReveal from '../lib/usePageReveal';
 import { scrollToTarget } from '../lib/scroll';
 
-export function DossierSection({ id, index, kicker, title, intro, children, className = '' }) {
+export function DossierSection({ id, index, kicker, title, intro, children }) {
   return (
-    <section id={id} className={`dossier-section ${className}`}>
+    <section id={id} className="dossier-section">
       <div className="container dossier-section__grid">
         <header className="dossier-section__head">
-          <p className="dossier-section__index">{index}</p>
-          <p className="dossier-section__kicker">{kicker}</p>
+          <p className="spec-kicker">
+            <span className="spec-kicker__num">{index}</span>
+            <span>{kicker}</span>
+          </p>
           <h2>{title}</h2>
           {intro && <p className="dossier-section__intro">{intro}</p>}
         </header>
-        <div className="dossier-section__body">{children}</div>
+        <div>{children}</div>
       </div>
     </section>
   );
@@ -22,18 +24,18 @@ export function DossierSection({ id, index, kicker, title, intro, children, clas
 
 export function StatStrip({ items }) {
   return (
-    <div className="dossier-stats" data-reveal-group>
+    <div className="dossier-stats-row" data-reveal-group>
       {items.map((item) => (
-        <div className="dossier-stat" key={`${item.label}-${item.value}`}>
-          <span className="dossier-stat__value">{item.value}</span>
-          <span className="dossier-stat__label">{item.label}</span>
+        <div className="stat-tile" key={`${item.label}-${item.value}`}>
+          <span className="stat-tile__val">{item.value}</span>
+          <span className="stat-tile__label">{item.label}</span>
         </div>
       ))}
     </div>
   );
 }
 
-export function DossierLink({ href, children, className = 'dossier-link' }) {
+export function DossierLink({ href, children, className = 'btn btn--sm btn--ghost' }) {
   if (href.startsWith('/')) {
     return <Link className={className} to={href}>{children}</Link>;
   }
@@ -62,7 +64,9 @@ function DossierToc({ sections }) {
   return (
     <nav className="dossier-toc" aria-label="Dossier sections">
       <div className="container dossier-toc__inner">
-        <span className="dossier-toc__label">In this file</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+          In this file
+        </span>
         <div className="dossier-toc__links">
           {sections.map((section) => (
             <a
@@ -100,22 +104,24 @@ export default function DossierLayout({
   usePageReveal(rootRef, reduced);
 
   return (
-    <article className={`dossier dossier--${tone}`} ref={rootRef}>
+    <article className={`dossier-page dossier--${tone}`} ref={rootRef}>
       <header className="dossier-hero">
-        <div className="dossier-hero__orb" aria-hidden="true" />
-        <div className="container dossier-hero__inner">
+        <div className="container">
           <div className="dossier-hero__top" data-hero-reveal>
-            <Link className="dossier-back" to="/#dossiers">
-              <span aria-hidden="true">←</span> All case files
+            <Link className="btn btn--sm btn--ghost" to="/#dossiers">
+              ← All case files
             </Link>
-            <span className="dossier-file">Case file {index}</span>
+            <span>CASE FILE // {index}</span>
           </div>
 
           <div className="dossier-hero__grid">
-            <div className="dossier-hero__copy">
-              <p className="dossier-kicker" data-hero-reveal>{eyebrow}</p>
-              <h1 data-hero-reveal>{title}</h1>
-              <p className="dossier-lede" data-hero-reveal>{lede}</p>
+            <div>
+              <p className="spec-kicker" data-hero-reveal>
+                <span className={`tone-dot tone-dot--${tone}`} />
+                <span>{eyebrow}</span>
+              </p>
+              <h1 className="dossier-hero__title" data-hero-reveal>{title}</h1>
+              <p className="dossier-hero__lede" data-hero-reveal>{lede}</p>
               {tags.length > 0 && (
                 <ul className="dossier-tags" data-hero-reveal>
                   {tags.map((tag) => <li key={tag}>{tag}</li>)}
@@ -123,16 +129,17 @@ export default function DossierLayout({
               )}
             </div>
 
-            <aside className="dossier-meta" data-hero-reveal>
-              <p className="dossier-meta__stamp">Verified dossier</p>
+            <aside className="dossier-meta-card" data-hero-reveal>
+              <span className="spec-kicker">Verified Dossier</span>
               {meta.map((item) => (
-                <div className="dossier-meta__row" key={item.label}>
+                <div className="dossier-meta-row" key={item.label}>
                   <span>{item.label}</span>
                   <strong>{item.value}</strong>
                 </div>
               ))}
-              <span className="dossier-meta__rule" aria-hidden="true" />
-              <p className="dossier-meta__note">Compiled from primary records, merged code and official documents.</p>
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                Compiled from primary records, merged upstream code, and official documents.
+              </p>
             </aside>
           </div>
         </div>
@@ -140,13 +147,17 @@ export default function DossierLayout({
 
       {sections.length > 1 && <DossierToc sections={sections} />}
 
-      <div className="dossier-body">{children}</div>
+      <div>{children}</div>
 
       {next && (
-        <Link className={`dossier-next dossier-next--${next.tone || 'blue'}`} to={next.href}>
-          <span className="dossier-next__index">Next case file {next.index}</span>
-          <span className="dossier-next__title">{next.title}</span>
-          <span className="dossier-next__arrow" aria-hidden="true">→</span>
+        <Link className="dossier-next" to={next.href}>
+          <div>
+            <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.65 }}>
+              NEXT CASE FILE // {next.index}
+            </span>
+            <span>{next.title}</span>
+          </div>
+          <span aria-hidden="true">→</span>
         </Link>
       )}
 

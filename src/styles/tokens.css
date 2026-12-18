@@ -1,0 +1,114 @@
+/* ==========================================================================
+   ROHIT PAL — ARCHITECTURAL SPECIMEN DESIGN SYSTEM
+   Theme A (Default): Archival Paper (#F2EFE9) · Carbon Ink (#121316) · Vermilion
+   Theme B (Toggle):  Obsidian Lab (#0C0D10)   · Warm Ivory (#F1EFEA) · Signal Coral
+   ========================================================================== */
+
+:root,
+:root[data-theme='paper'] {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: #f2efe9;
+  --bg-elevated: #faf8f4;
+  --bg-subtle: #e7e2d7;
+  --bg-inset: #dfd9cc;
+  --bg-contrast: #121316;
+  --bg-contrast-2: #1b1d22;
+
+  /* Text */
+  --text: #121316;
+  --text-soft: #2e3036;
+  --text-muted: #585751;
+  --text-on-contrast: #f4f1ea;
+  --text-on-contrast-muted: #a6a39a;
+
+  /* Borders & Hairlines */
+  --border: rgba(18, 19, 22, 0.12);
+  --border-strong: rgba(18, 19, 22, 0.25);
+  --border-contrast: rgba(244, 241, 234, 0.14);
+  --grid-line: rgba(18, 19, 22, 0.045);
+
+  /* Signature Palette */
+  --accent: #d9381e;
+  --accent-soft: rgba(217, 56, 30, 0.1);
+  --accent-ink: #ffffff;
+
+  --tone-blue: #1b4bff;
+  --tone-blue-soft: rgba(27, 75, 255, 0.1);
+
+  --tone-green: #0a7a5c;
+  --tone-green-soft: rgba(10, 122, 92, 0.11);
+
+  --tone-amber: #b45309;
+  --tone-amber-soft: rgba(180, 83, 9, 0.11);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(18, 19, 22, 0.05);
+  --shadow-md: 0 12px 32px rgba(18, 19, 22, 0.08);
+  --shadow-lg: 0 24px 64px rgba(18, 19, 22, 0.14);
+  --shadow-stamp: 4px 4px 0 rgba(18, 19, 22, 0.9);
+  --glass: rgba(242, 239, 233, 0.84);
+}
+
+:root[data-theme='obsidian'] {
+  color-scheme: dark light;
+
+  /* Surfaces */
+  --bg: #0c0d10;
+  --bg-elevated: #14161c;
+  --bg-subtle: #1a1d24;
+  --bg-inset: #222630;
+  --bg-contrast: #f2efe9;
+  --bg-contrast-2: #e6e0d4;
+
+  /* Text */
+  --text: #f1efea;
+  --text-soft: #d4d1c9;
+  --text-muted: #98958c;
+  --text-on-contrast: #121316;
+  --text-on-contrast-muted: #55544e;
+
+  /* Borders & Hairlines */
+  --border: rgba(241, 239, 234, 0.11);
+  --border-strong: rgba(241, 239, 234, 0.24);
+  --border-contrast: rgba(18, 19, 22, 0.14);
+  --grid-line: rgba(241, 239, 234, 0.035);
+
+  /* Signature Palette */
+  --accent: #ff5533;
+  --accent-soft: rgba(255, 85, 51, 0.14);
+  --accent-ink: #0c0d10;
+
+  --tone-blue: #6b93ff;
+  --tone-blue-soft: rgba(107, 147, 255, 0.13);
+
+  --tone-green: #34d399;
+  --tone-green-soft: rgba(52, 211, 153, 0.13);
+
+  --tone-amber: #fbbf24;
+  --tone-amber-soft: rgba(251, 191, 36, 0.13);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.6);
+  --shadow-stamp: 4px 4px 0 rgba(255, 85, 51, 0.45);
+  --glass: rgba(12, 13, 16, 0.84);
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-deva: 'Noto Serif Devanagari', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --pad: clamp(18px, 4vw, 60px);
+  --max: 1440px;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 72px;
+}

@@ -49,7 +49,7 @@ export default function FellowshipPage({ reduced }) {
       next={{ index: '03', title: 'Hackathons & Leadership', href: '/hackathons', tone: 'blue' }}
       reduced={reduced}
     >
-      <div className="container dossier-overview">
+      <div className="container">
         <StatStrip
           items={[
             { value: '15', label: 'days inside the cyber cell' },
@@ -67,15 +67,14 @@ export default function FellowshipPage({ reduced }) {
         title={<>Eight gates between<br />application and <em>badge.</em></>}
         intro="A competitive government selection — screening, a 50-question exam, document verification and an official offer signed by the Superintendent of Police."
       >
-        <ol className="pipeline" data-reveal-group>
+        <ol className="dossier-cards-grid" data-reveal-group>
           {upPolice.selectionPipeline.map((step) => (
-            <li className="pipeline__step" key={step.stage}>
-              <span className="pipeline__stage">{String(step.stage).padStart(2, '0')}</span>
-              <div>
-                <p className="pipeline__date">{step.date}</p>
-                <h3>{step.name}</h3>
-                <p>{step.desc}</p>
-              </div>
+            <li className="dossier-card" key={step.stage}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--tone-amber)', fontWeight: 600 }}>
+                STAGE {String(step.stage).padStart(2, '0')} · {step.date}
+              </span>
+              <h3>{step.name}</h3>
+              <p>{step.desc}</p>
             </li>
           ))}
         </ol>
@@ -88,10 +87,12 @@ export default function FellowshipPage({ reduced }) {
         title={<>Six disciplines,<br />one <em>case file.</em></>}
         intro="The technical curriculum — each domain tied to live investigations and admissible evidence, not just theory."
       >
-        <div className="domain-grid" data-reveal-group>
+        <div className="dossier-cards-grid" data-reveal-group>
           {upPolice.keyDomains.map((domain, index) => (
-            <article className="domain-card" key={domain.name}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
+            <article className="dossier-card" key={domain.name}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-muted)' }}>
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <h3>{domain.name}</h3>
               <p>{domain.desc}</p>
             </article>
@@ -106,21 +107,25 @@ export default function FellowshipPage({ reduced }) {
         title={<>Thirteen days,<br />logged <em>honestly.</em></>}
         intro="Every operational day with the sessions run and the takeaway that stayed with me. Open a day to read the field notes."
       >
-        <div className="ops" data-reveal-group>
+        <div className="ops-accordion" data-reveal-group>
           {upPolice.dailyOperations.map((op) => (
-            <details className="op" key={op.op}>
+            <details className="op-item" key={op.op}>
               <summary>
-                <span className="op__tag">{op.op}</span>
-                <span className="op__date">{op.date}</span>
-                <span className="op__title">{op.title}</span>
-                <span className="op__chevron" aria-hidden="true">+</span>
+                <span className="op-item__tag">{op.op}</span>
+                <span className="op-item__date">{op.date}</span>
+                <span>{op.title}</span>
               </summary>
-              <div className="op__body">
+              <div className="op-item__body">
                 <p><strong>Field notes.</strong> {op.sessions}</p>
                 <p><strong>Takeaway.</strong> {op.findings}</p>
                 {op.linkedin && (
-                  <a className="op__link" href={op.linkedin} target="_blank" rel="noreferrer">
-                    Field log on LinkedIn <span aria-hidden="true">↗</span>
+                  <a
+                    href={op.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent)', fontWeight: 600 }}
+                  >
+                    Field log on LinkedIn ↗
                   </a>
                 )}
               </div>
@@ -138,14 +143,20 @@ export default function FellowshipPage({ reduced }) {
       >
         <div className="people-grid" data-reveal-group>
           {upPolice.officersAndFaculty.map((person) => (
-            <article className="person" key={person.name}>
-              <div className="person__photo">
-                <img src={asset(person.photo)} alt={`${person.name} — ${person.rank}`} loading="lazy" decoding="async" />
+            <article className="person-card" key={person.name}>
+              <img src={asset(person.photo)} alt={`${person.name} — ${person.rank}`} loading="lazy" decoding="async" />
+              <div className="person-card__body">
+                <h3>{person.name}</h3>
+                <p className="person-card__rank">{person.rank}</p>
+                <p className="person-card__dept">{person.dept}</p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '8px' }}>
+                  {person.tags.map((tag) => (
+                    <span key={tag} style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', padding: '3px 7px', borderRadius: '4px', background: 'var(--bg-subtle)' }}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <h3>{person.name}</h3>
-              <p className="person__rank">{person.rank}</p>
-              <p className="person__dept">{person.dept}</p>
-              <ul>{person.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
             </article>
           ))}
         </div>
@@ -158,25 +169,25 @@ export default function FellowshipPage({ reduced }) {
         title={<>The paper trail<br />and the <em>moments.</em></>}
         intro="Official selection letter, the certificate presented by the DSP, and the cohort it happened with."
       >
-        <div className="moments" data-reveal-group>
+        <div className="photo-grid" data-reveal-group>
           {moments.map((moment, index) => (
             <button
               type="button"
-              className="moment"
+              className="photo-tile"
               key={moment.src}
               onClick={() => setShot(index)}
             >
               <img src={moment.src} alt={moment.alt} loading="lazy" decoding="async" />
-              <span className="moment__meta">
-                <strong>{moment.title}</strong>
-                <small>{moment.meta}</small>
-              </span>
+              <div className="photo-tile__meta">
+                <h3>{moment.title}</h3>
+                <p>{moment.meta}</p>
+              </div>
             </button>
           ))}
         </div>
-        <DossierLink className="dossier-inline-link" href="/certificates">
-          See the verified certificate <span aria-hidden="true">↗</span>
-        </DossierLink>
+        <div style={{ marginTop: '20px' }}>
+          <DossierLink href="/certificates">See the verified certificate ↗</DossierLink>
+        </div>
       </DossierSection>
 
       {shot !== null && (

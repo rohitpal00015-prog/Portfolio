@@ -38,7 +38,7 @@ export default function CertificatesPage({ reduced }) {
       next={{ index: '05', title: 'Résumé & dossier', href: '/resume', tone: 'green' }}
       reduced={reduced}
     >
-      <div className="container dossier-overview">
+      <div className="container">
         <StatStrip
           items={[
             { value: '08', label: 'certificates on file' },
@@ -56,30 +56,32 @@ export default function CertificatesPage({ reduced }) {
         title={<>Open any frame.<br />Read the fine <em>print.</em></>}
         intro="Tap a certificate to open it full-screen. Use the arrow keys or the on-screen controls to move through the vault."
       >
-        <div className="proof-grid" data-reveal-group>
+        <div className="cert-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }} data-reveal-group>
           {certificates.map((certificate, index) => (
             <button
               type="button"
-              className="proof"
+              className="cert-card"
               key={certificate.code}
               onClick={() => setShot(index)}
             >
-              <div className="proof__media">
+              <div className="cert-card__media">
                 <img src={asset(certificate.image)} alt={certificate.title} loading="lazy" decoding="async" />
-                <span className="proof__view">View <span aria-hidden="true">↗</span></span>
+                <span className="cert-card__view">View ↗</span>
               </div>
-              <div className="proof__meta">
-                <p>{certificate.category} · {certificate.date}</p>
-                <h3>{certificate.title}</h3>
-                <p className="proof__issuer">{certificate.issuer}</p>
-                <span className="proof__tag">{certificate.subCategory}</span>
+              <div className="cert-card__body">
+                <span className="cert-card__cat">{certificate.category} · {certificate.date}</span>
+                <span className="cert-card__title">{certificate.title}</span>
+                <span className="cert-card__issuer">{certificate.issuer}</span>
               </div>
             </button>
           ))}
         </div>
-        <p className="dossier-footnote">
-          Prefer a one-page summary? The <a href={asset(profile.resume)} target="_blank" rel="noreferrer">PDF résumé</a> collects
-          the full record in a single document.
+        <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
+          Prefer a one-page summary? The{' '}
+          <a href={asset(profile.resume)} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline', color: 'var(--accent)' }}>
+            PDF résumé
+          </a>{' '}
+          collects the full record in a single document.
         </p>
       </DossierSection>
 

@@ -1,10 +1,12 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   aboutHighlights,
   aboutRich,
+  belief,
+  education,
   focusAreas,
   metrics,
   profile
@@ -31,7 +33,7 @@ function Counter({ value, reduced }) {
       onEnter: () => {
         gsap.to(state, {
           number: end,
-          duration: 1.4,
+          duration: 1.2,
           ease: 'power2.out',
           onUpdate: () => {
             node.textContent = prefix + Math.round(state.number).toLocaleString('en-US') + suffix;
@@ -47,59 +49,6 @@ function Counter({ value, reduced }) {
 }
 
 export default function About({ reduced }) {
-  const rootRef = useRef(null);
-
-  useLayoutEffect(() => {
-    if (reduced) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from('.about__eyebrow, .about__title, .about__sig', {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: rootRef.current, start: 'top 72%' }
-      });
-      gsap.from('.about__copy > *:not(.about__highlights)', {
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about__copy', start: 'top 80%' }
-      });
-      gsap.from('.about__highlight', {
-        y: 24,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about__highlights', start: 'top 88%' }
-      });
-      gsap.fromTo('.about__stat',
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'all',
-          scrollTrigger: { trigger: '.about__stats', start: 'top 95%', once: true }
-        }
-      );
-      gsap.from('.focus-row', {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about__focus', start: 'top 85%' }
-      });
-    }, rootRef);
-    return () => ctx.revert();
-  }, [reduced]);
-
   const stats = [
     {
       value: metrics.projectsCount,
@@ -128,33 +77,57 @@ export default function About({ reduced }) {
   ];
 
   return (
-    <section id="about" className="about" ref={rootRef}>
-      <div className="container about__grid">
-        <aside className="about__aside">
-          <p className="section-label about__eyebrow">
-            <span>01</span> About
+    <section id="about" className="band">
+      <div className="container">
+        <div className="band-head">
+          <div>
+            <p className="spec-kicker">
+              <span className="spec-kicker__num">01</span>
+              <span>About &amp; Principles</span>
+            </p>
+            <h2 className="band-title">
+              Engineer by <em>craft</em>,<br />builder by instinct.
+            </h2>
+          </div>
+          <p className="band-note">
+            Rooted in Prayagraj, Uttar Pradesh — shipping production React, Python &amp; AI systems alongside upstream open source and state cyber forensics.
           </p>
-          <h2 className="about__title">
-            Engineer by <em>craft</em>,
-            <br /> builder by instinct.
-          </h2>
-          <p className="about__sig">— Rohit Pal, Prayagraj</p>
-        </aside>
+        </div>
 
-        <div className="about__main">
-          <div className="about__copy">
-            <p className="about__lede">{profile.aboutShort}</p>
-            <p className="about__body">
-              {aboutRich.map((part, partIndex) => (
+        <div className="about-layout">
+          <aside className="about-aside">
+            <figure className="about-quote-box">
+              <blockquote>“{belief.quote}”</blockquote>
+              <figcaption>— {belief.caption}</figcaption>
+            </figure>
+
+            <div className="edu-mini">
+              <span className="edu-mini__tag">{education.period} · {education.status}</span>
+              <h3>{education.degree} in {education.field}</h3>
+              <p>{education.institution} — {education.location}</p>
+              <div className="edu-mini__chips">
+                {education.focusAreas.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          <div className="about-main">
+            <p className="about-lede">{profile.aboutShort}</p>
+
+            <p className="about-body">
+              {aboutRich.map((part, partIndex) =>
                 part.tone ? (
                   <strong className={`hl hl--${part.tone}`} key={partIndex}>{part.text}</strong>
                 ) : (
                   <span key={partIndex}>{part.text}</span>
                 )
-              ))}
+              )}
             </p>
-            <div className="about__now">
-              <span className="about__now-dot" />
+
+            <div className="about-now">
+              <span className="pulse-dot" style={{ marginTop: '6px' }} />
               <p>
                 <strong>Currently —</strong> building ShilpSetu and full-stack AI systems while shipping
                 production interfaces at Heisyn. In parallel, authoring MediaWiki, Pywikibot &amp; Codex patches (47+ merged),
@@ -162,68 +135,63 @@ export default function About({ reduced }) {
               </p>
             </div>
 
-            <div className="about__highlights">
+            <div className="about-stats-grid">
+              {stats.map((stat) => (
+                <div className={`stat-tile stat-tile--${stat.theme}`} key={stat.label}>
+                  <span className="stat-tile__kicker">{stat.meaning}</span>
+                  <span className="stat-tile__val">
+                    <Counter value={stat.value} reduced={reduced} />
+                  </span>
+                  <span className="stat-tile__label">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="pillars-grid">
               {aboutHighlights.map((item, itemIndex) => {
                 const internal = item.href?.startsWith('/');
-                const Tag = internal ? Link : item.href ? 'a' : 'article';
+                const CardTag = internal ? Link : item.href ? 'a' : 'article';
                 const linkProps = internal
                   ? { to: item.href }
                   : item.href
                     ? { href: item.href, ...(item.external ? { target: '_blank', rel: 'noreferrer' } : {}) }
                     : {};
                 return (
-                  <Tag
-                    className={`about__highlight about__highlight--${item.tone}${item.href ? ' about__highlight--link' : ''}`}
+                  <CardTag
+                    className={`pillar-card pillar-card--${item.tone}`}
                     key={item.title}
                     {...linkProps}
                   >
-                    <div className="about__highlight-top">
-                      <span className="about__highlight-index">{String(itemIndex + 1).padStart(2, '0')}</span>
-                      <span className="about__highlight-kicker">{item.kicker}</span>
-                      {item.stat && <span className="about__highlight-stat">{item.stat}</span>}
+                    <div className="pillar-card__head">
+                      <span className="pillar-card__kicker">
+                        {String(itemIndex + 1).padStart(2, '0')} · {item.kicker}
+                      </span>
+                      {item.stat && <span className="pillar-card__stat">{item.stat}</span>}
                     </div>
                     <h3>{item.title}</h3>
-                    <p className="about__highlight-desc">{item.description}</p>
+                    <p>{item.description}</p>
                     {item.href && (
-                      <div className="about__highlight-action">
-                        <span>{item.action || 'Explore record'}</span>
-                        <span className="about__highlight-arrow" aria-hidden="true">↗</span>
-                      </div>
+                      <span className="pillar-card__cta">{item.action} ↗</span>
                     )}
-                  </Tag>
+                  </CardTag>
                 );
               })}
             </div>
-          </div>
 
-          <div className="about__stats">
-            {stats.map((stat) => (
-              <div className={`about__stat about__stat--${stat.theme}`} key={stat.label}>
-                <div className="about__stat-top">
-                  <span className={`about__stat-dot about__stat-dot--${stat.theme}`} />
-                  <span className={`about__stat-kicker about__stat-kicker--${stat.theme}`}>{stat.meaning}</span>
-                </div>
-                <span className={`about__stat-value about__stat-value--${stat.theme}`}>
-                  <Counter value={stat.value} reduced={reduced} />
-                </span>
-                <span className="about__stat-label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="about__focus">
-            {focusAreas.map((area) => (
-              <article className="focus-row" key={area.id}>
-                <span className="focus-row__index">{area.id}</span>
-                <div className="focus-row__body">
-                  <h3>{area.title}</h3>
-                  <p>{area.description}</p>
-                </div>
-                <ul className="focus-row__tags">
-                  {area.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-              </article>
-            ))}
+            <div className="focus-ledger" aria-label="Core engineering focus areas">
+              {focusAreas.map((area) => (
+                <article className="focus-item" key={area.id}>
+                  <span className="focus-item__num">{area.id}</span>
+                  <div>
+                    <h3>{area.title}</h3>
+                    <p>{area.description}</p>
+                  </div>
+                  <div className="focus-item__tags">
+                    {area.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

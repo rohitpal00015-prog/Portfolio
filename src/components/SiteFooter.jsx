@@ -4,8 +4,8 @@ import { scrollToTarget } from '../lib/scroll';
 
 const links = [
   { label: 'Résumé', to: '/resume' },
-  { label: 'UP Police', to: '/fellowship' },
   { label: 'Wikimedia', to: '/wikimedia' },
+  { label: 'UP Police', to: '/fellowship' },
   { label: 'Hackathons', to: '/hackathons' },
   { label: 'Certificates', to: '/certificates' }
 ];
@@ -21,17 +21,23 @@ export default function SiteFooter() {
   };
 
   return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <Link className="footer__brand" to="/" aria-label="Rohit Pal — home">
-          RP<span>®</span>
-        </Link>
-        <p className="footer__copy">© {new Date().getFullYear()} {profile.name} · Prayagraj, India</p>
-        <div className="footer__links">
-          {links.map((link) => <Link key={link.to} to={link.to}>{link.label}</Link>)}
-          <Link to="/#home" onClick={backToTop}>Back to top ↑</Link>
+    <footer className="site-footer">
+      <div className="container site-footer__inner">
+        <div>
+          <Link to="/" style={{ fontWeight: 700, color: 'var(--text)' }}>
+            RP® · {profile.name}
+          </Link>
+          <span> — {profile.location}</span>
         </div>
-        <p className="footer__note">React · GSAP · Lenis</p>
+
+        <div className="site-footer__links">
+          {links.map((link) => (
+            <Link key={link.to} to={link.to}>{link.label}</Link>
+          ))}
+          <Link to="/#home" onClick={backToTop}>Top ↑</Link>
+        </div>
+
+        <span>© {new Date().getFullYear()} · Archival Specimen Edition</span>
       </div>
     </footer>
   );
